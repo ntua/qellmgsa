@@ -1,0 +1,17 @@
+Copyright (c) 2026 Christos Hadjichristofi, Fragkiska G. Kiminou, Vassilios Vescoukis
+
+The data in this repository, that is, the contents of the folders
+
+  dataset/      the runs and the prompts
+  validation/   the annotated development and test sets and the comparison of analyzer versions
+  results/      the results reported in the paper
+
+are licensed under the Creative Commons Attribution 4.0 International License
+(CC BY 4.0). You may share and adapt the data for any purpose, provided that you
+give appropriate credit, provide a link to the license, and indicate if changes
+were made.
+
+Full license text: https://creativecommons.org/licenses/by/4.0/legalcode
+
+The code in this repository (pipeline/, pipeline_v1/, and the shell scripts) is
+licensed under the MIT License; see the file LICENSE.

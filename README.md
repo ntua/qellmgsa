@@ -11,7 +11,7 @@ It accompanies the paper
 > *Quantitative Evaluation of LLM-Generated Software Architectures.*
 > Manuscript under review, 2026.
 
-<!-- TODO before publishing: add the venue and DOI once known, and choose the license below -->
+<!-- TODO before publishing: add the venue and DOI once known -->
 
 ## Contents
 
@@ -114,4 +114,6 @@ and writes a run-by-run comparison to `validation/versions/`.
 
 ## License
 
-To be decided before publication (for example, MIT for the code and CC BY 4.0 for the dataset and annotations).
+The code (`pipeline/`, `pipeline_v1/`, and the shell scripts) is licensed under the
+[MIT License](LICENSE). The data (`dataset/`, `validation/`, and `results/`) is
+licensed under [CC BY 4.0](LICENSE-DATA).
