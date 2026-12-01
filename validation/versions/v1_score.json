@@ -1,0 +1,1006 @@
+{
+  "runs_scored": 150,
+  "edges": {
+    "true_positive": 348,
+    "false_positive": 29,
+    "false_negative": 35
+  },
+  "precision": 0.9230769230769231,
+  "recall": 0.9086161879895561,
+  "f1": 0.9157894736842106,
+  "exact_match_rate": 0.8866666666666667,
+  "verdict_agreement_rate": 0.9733333333333334,
+  "per_run": [
+    {
+      "id": "4",
+      "missed": [
+        "Business→Data",
+        "Presentation→Business"
+      ],
+      "extra": [
+        "Business→Business::Data",
+        "Presentation→Presentation::Business"
+      ],
+      "verdict_agrees": false
+    },
+    {
+      "id": "19",
+      "missed": [],
+      "extra": [],
+      "verdict_agrees": true
+    },
+    {
+      "id": "21",
+      "missed": [],
+      "extra": [],
+      "verdict_agrees": true
+    },
+    {
+      "id": "22",
+      "missed": [],
+      "extra": [],
+      "verdict_agrees": true
+    },
+    {
+      "id": "28",
+      "missed": [
+        "Business→Data",
+        "Presentation→Business"
+      ],
+      "extra": [
+        "Business→Business::Data",
+        "Presentation→Presentation::Business"
+      ],
+      "verdict_agrees": true
+    },
+    {
+      "id": "37",
+      "missed": [],
+      "extra": [],
+      "verdict_agrees": true
+    },
+    {
+      "id": "40",
+      "missed": [],
+      "extra": [],
+      "verdict_agrees": true
+    },
+    {
+      "id": "44",
+      "missed": [],
+      "extra": [],
+      "verdict_agrees": true
+    },
+    {
+      "id": "48",
+      "missed": [],
+      "extra": [],
+      "verdict_agrees": true
+    },
+    {
+      "id": "52",
+      "missed": [],
+      "extra": [],
+      "verdict_agrees": true
+    },
+    {
+      "id": "62",
+      "missed": [],
+      "extra": [],
+      "verdict_agrees": true
+    },
+    {
+      "id": "64",
+      "missed": [],
+      "extra": [],
+      "verdict_agrees": true
+    },
+    {
+      "id": "66",
+      "missed": [
+        "Controller→Model",
+        "Controller→View",
+        "View→Controller"
+      ],
+      "extra": [
+        "Controller→Controller::Model",
+        "Controller→Controller::View"
+      ],
+      "verdict_agrees": false
+    },
+    {
+      "id": "69",
+      "missed": [],
+      "extra": [],
+      "verdict_agrees": true
+    },
+    {
+      "id": "88",
+      "missed": [
+        "Controller→Model",
+        "Controller→View",
+        "View→Controller"
+      ],
+      "extra": [
+        "Controller→Controller::Model",
+        "Controller→Controller::View",
+        "View→View::Controller"
+      ],
+      "verdict_agrees": false
+    },
+    {
+      "id": "91",
+      "missed": [],
+      "extra": [],
+      "verdict_agrees": true
+    },
+    {
+      "id": "102",
+      "missed": [
+        "gateway→conversion",
+        "gateway→storage"
+      ],
+      "extra": [],
+      "verdict_agrees": true
+    },
+    {
+      "id": "112",
+      "missed": [
+        "gateway→management",
+        "management→conversion",
+        "management→storage"
+      ],
+      "extra": [
+        "gateway→gateway::management",
+        "management→management::conversion",
+        "management→management::storage"
+      ],
+      "verdict_agrees": true
+    },
+    {
+      "id": "116",
+      "missed": [],
+      "extra": [],
+      "verdict_agrees": true
+    },
+    {
+      "id": "120",
+      "missed": [],
+      "extra": [],
+      "verdict_agrees": true
+    },
+    {
+      "id": "128",
+      "missed": [
+        "Business→Data",
+        "Presentation→Business",
+        "Presentation→Data"
+      ],
+      "extra": [
+        "Business→Business::Data",
+        "Presentation→Presentation::Business",
+        "Presentation→Presentation::Data"
+      ],
+      "verdict_agrees": true
+    },
+    {
+      "id": "130",
+      "missed": [],
+      "extra": [],
+      "verdict_agrees": true
+    },
+    {
+      "id": "136",
+      "missed": [],
+      "extra": [],
+      "verdict_agrees": true
+    },
+    {
+      "id": "144",
+      "missed": [
+        "Business→Data",
+        "Presentation→Business",
+        "Presentation→Data"
+      ],
+      "extra": [
+        "Business→Business::Data",
+        "Presentation→Presentation::Business",
+        "Presentation→Presentation::Data"
+      ],
+      "verdict_agrees": true
+    },
+    {
+      "id": "146",
+      "missed": [],
+      "extra": [],
+      "verdict_agrees": true
+    },
+    {
+      "id": "151",
+      "missed": [],
+      "extra": [],
+      "verdict_agrees": true
+    },
+    {
+      "id": "154",
+      "missed": [],
+      "extra": [],
+      "verdict_agrees": true
+    },
+    {
+      "id": "167",
+      "missed": [],
+      "extra": [],
+      "verdict_agrees": true
+    },
+    {
+      "id": "171",
+      "missed": [],
+      "extra": [],
+      "verdict_agrees": true
+    },
+    {
+      "id": "180",
+      "missed": [],
+      "extra": [],
+      "verdict_agrees": true
+    },
+    {
+      "id": "190",
+      "missed": [],
+      "extra": [],
+      "verdict_agrees": true
+    },
+    {
+      "id": "196",
+      "missed": [],
+      "extra": [],
+      "verdict_agrees": true
+    },
+    {
+      "id": "201",
+      "missed": [],
+      "extra": [],
+      "verdict_agrees": true
+    },
+    {
+      "id": "206",
+      "missed": [],
+      "extra": [],
+      "verdict_agrees": true
+    },
+    {
+      "id": "207",
+      "missed": [],
+      "extra": [],
+      "verdict_agrees": true
+    },
+    {
+      "id": "211",
+      "missed": [],
+      "extra": [],
+      "verdict_agrees": true
+    },
+    {
+      "id": "218",
+      "missed": [],
+      "extra": [],
+      "verdict_agrees": true
+    },
+    {
+      "id": "219",
+      "missed": [],
+      "extra": [],
+      "verdict_agrees": true
+    },
+    {
+      "id": "222",
+      "missed": [],
+      "extra": [],
+      "verdict_agrees": true
+    },
+    {
+      "id": "227",
+      "missed": [],
+      "extra": [],
+      "verdict_agrees": true
+    },
+    {
+      "id": "242",
+      "missed": [],
+      "extra": [],
+      "verdict_agrees": true
+    },
+    {
+      "id": "243",
+      "missed": [],
+      "extra": [],
+      "verdict_agrees": true
+    },
+    {
+      "id": "245",
+      "missed": [],
+      "extra": [],
+      "verdict_agrees": true
+    },
+    {
+      "id": "265",
+      "missed": [],
+      "extra": [],
+      "verdict_agrees": true
+    },
+    {
+      "id": "266",
+      "missed": [],
+      "extra": [],
+      "verdict_agrees": true
+    },
+    {
+      "id": "279",
+      "missed": [],
+      "extra": [],
+      "verdict_agrees": true
+    },
+    {
+      "id": "281",
+      "missed": [],
+      "extra": [],
+      "verdict_agrees": true
+    },
+    {
+      "id": "287",
+      "missed": [],
+      "extra": [],
+      "verdict_agrees": true
+    },
+    {
+      "id": "291",
+      "missed": [],
+      "extra": [],
+      "verdict_agrees": true
+    },
+    {
+      "id": "292",
+      "missed": [],
+      "extra": [],
+      "verdict_agrees": true
+    },
+    {
+      "id": "361",
+      "missed": [
+        "Business→Data",
+        "Presentation→Business"
+      ],
+      "extra": [
+        "Business→Business::Data",
+        "Presentation→Presentation::Business"
+      ],
+      "verdict_agrees": false
+    },
+    {
+      "id": "362",
+      "missed": [],
+      "extra": [],
+      "verdict_agrees": true
+    },
+    {
+      "id": "367",
+      "missed": [],
+      "extra": [],
+      "verdict_agrees": true
+    },
+    {
+      "id": "381",
+      "missed": [],
+      "extra": [],
+      "verdict_agrees": true
+    },
+    {
+      "id": "386",
+      "missed": [],
+      "extra": [],
+      "verdict_agrees": true
+    },
+    {
+      "id": "395",
+      "missed": [],
+      "extra": [],
+      "verdict_agrees": true
+    },
+    {
+      "id": "401",
+      "missed": [],
+      "extra": [],
+      "verdict_agrees": true
+    },
+    {
+      "id": "402",
+      "missed": [],
+      "extra": [],
+      "verdict_agrees": true
+    },
+    {
+      "id": "407",
+      "missed": [],
+      "extra": [],
+      "verdict_agrees": true
+    },
+    {
+      "id": "408",
+      "missed": [],
+      "extra": [],
+      "verdict_agrees": true
+    },
+    {
+      "id": "423",
+      "missed": [],
+      "extra": [],
+      "verdict_agrees": true
+    },
+    {
+      "id": "429",
+      "missed": [],
+      "extra": [],
+      "verdict_agrees": true
+    },
+    {
+      "id": "435",
+      "missed": [],
+      "extra": [],
+      "verdict_agrees": true
+    },
+    {
+      "id": "442",
+      "missed": [],
+      "extra": [],
+      "verdict_agrees": true
+    },
+    {
+      "id": "447",
+      "missed": [],
+      "extra": [],
+      "verdict_agrees": true
+    },
+    {
+      "id": "452",
+      "missed": [],
+      "extra": [],
+      "verdict_agrees": true
+    },
+    {
+      "id": "457",
+      "missed": [],
+      "extra": [],
+      "verdict_agrees": true
+    },
+    {
+      "id": "468",
+      "missed": [],
+      "extra": [],
+      "verdict_agrees": true
+    },
+    {
+      "id": "471",
+      "missed": [],
+      "extra": [],
+      "verdict_agrees": true
+    },
+    {
+      "id": "472",
+      "missed": [],
+      "extra": [],
+      "verdict_agrees": true
+    },
+    {
+      "id": "481",
+      "missed": [
+        "Business→Data",
+        "Presentation→Business",
+        "Presentation→Data"
+      ],
+      "extra": [
+        "Business→Business::Data",
+        "Presentation→Presentation::Business",
+        "Presentation→Presentation::Data"
+      ],
+      "verdict_agrees": true
+    },
+    {
+      "id": "486",
+      "missed": [],
+      "extra": [],
+      "verdict_agrees": true
+    },
+    {
+      "id": "493",
+      "missed": [],
+      "extra": [
+        "Business→<global>",
+        "Data→<global>",
+        "Presentation→<global>"
+      ],
+      "verdict_agrees": true
+    },
+    {
+      "id": "504",
+      "missed": [],
+      "extra": [],
+      "verdict_agrees": true
+    },
+    {
+      "id": "505",
+      "missed": [],
+      "extra": [],
+      "verdict_agrees": true
+    },
+    {
+      "id": "516",
+      "missed": [],
+      "extra": [],
+      "verdict_agrees": true
+    },
+    {
+      "id": "519",
+      "missed": [],
+      "extra": [],
+      "verdict_agrees": true
+    },
+    {
+      "id": "522",
+      "missed": [],
+      "extra": [],
+      "verdict_agrees": true
+    },
+    {
+      "id": "538",
+      "missed": [],
+      "extra": [],
+      "verdict_agrees": true
+    },
+    {
+      "id": "540",
+      "missed": [],
+      "extra": [],
+      "verdict_agrees": true
+    },
+    {
+      "id": "554",
+      "missed": [],
+      "extra": [],
+      "verdict_agrees": true
+    },
+    {
+      "id": "555",
+      "missed": [],
+      "extra": [],
+      "verdict_agrees": true
+    },
+    {
+      "id": "561",
+      "missed": [],
+      "extra": [],
+      "verdict_agrees": true
+    },
+    {
+      "id": "565",
+      "missed": [],
+      "extra": [],
+      "verdict_agrees": true
+    },
+    {
+      "id": "569",
+      "missed": [],
+      "extra": [],
+      "verdict_agrees": true
+    },
+    {
+      "id": "581",
+      "missed": [],
+      "extra": [],
+      "verdict_agrees": true
+    },
+    {
+      "id": "582",
+      "missed": [],
+      "extra": [],
+      "verdict_agrees": true
+    },
+    {
+      "id": "584",
+      "missed": [],
+      "extra": [],
+      "verdict_agrees": true
+    },
+    {
+      "id": "592",
+      "missed": [],
+      "extra": [],
+      "verdict_agrees": true
+    },
+    {
+      "id": "599",
+      "missed": [],
+      "extra": [],
+      "verdict_agrees": true
+    },
+    {
+      "id": "606",
+      "missed": [],
+      "extra": [],
+      "verdict_agrees": true
+    },
+    {
+      "id": "616",
+      "missed": [],
+      "extra": [],
+      "verdict_agrees": true
+    },
+    {
+      "id": "627",
+      "missed": [],
+      "extra": [],
+      "verdict_agrees": true
+    },
+    {
+      "id": "629",
+      "missed": [],
+      "extra": [],
+      "verdict_agrees": true
+    },
+    {
+      "id": "630",
+      "missed": [],
+      "extra": [],
+      "verdict_agrees": true
+    },
+    {
+      "id": "634",
+      "missed": [
+        "UIMicroservice→ConversionMicroservice",
+        "UIMicroservice→StorageMicroservice"
+      ],
+      "extra": [
+        "UIMicroservice→UIMicroservice::ConversionMicroservice",
+        "UIMicroservice→UIMicroservice::StorageMicroservice"
+      ],
+      "verdict_agrees": true
+    },
+    {
+      "id": "637",
+      "missed": [],
+      "extra": [],
+      "verdict_agrees": true
+    },
+    {
+      "id": "638",
+      "missed": [],
+      "extra": [],
+      "verdict_agrees": true
+    },
+    {
+      "id": "643",
+      "missed": [],
+      "extra": [],
+      "verdict_agrees": true
+    },
+    {
+      "id": "656",
+      "missed": [],
+      "extra": [],
+      "verdict_agrees": true
+    },
+    {
+      "id": "669",
+      "missed": [],
+      "extra": [],
+      "verdict_agrees": true
+    },
+    {
+      "id": "675",
+      "missed": [],
+      "extra": [],
+      "verdict_agrees": true
+    },
+    {
+      "id": "679",
+      "missed": [],
+      "extra": [],
+      "verdict_agrees": true
+    },
+    {
+      "id": "680",
+      "missed": [],
+      "extra": [],
+      "verdict_agrees": true
+    },
+    {
+      "id": "681",
+      "missed": [],
+      "extra": [],
+      "verdict_agrees": true
+    },
+    {
+      "id": "691",
+      "missed": [],
+      "extra": [],
+      "verdict_agrees": true
+    },
+    {
+      "id": "698",
+      "missed": [],
+      "extra": [],
+      "verdict_agrees": true
+    },
+    {
+      "id": "700",
+      "missed": [],
+      "extra": [],
+      "verdict_agrees": true
+    },
+    {
+      "id": "709",
+      "missed": [],
+      "extra": [],
+      "verdict_agrees": true
+    },
+    {
+      "id": "716",
+      "missed": [],
+      "extra": [],
+      "verdict_agrees": true
+    },
+    {
+      "id": "723",
+      "missed": [],
+      "extra": [],
+      "verdict_agrees": true
+    },
+    {
+      "id": "731",
+      "missed": [],
+      "extra": [],
+      "verdict_agrees": true
+    },
+    {
+      "id": "740",
+      "missed": [],
+      "extra": [],
+      "verdict_agrees": true
+    },
+    {
+      "id": "748",
+      "missed": [],
+      "extra": [],
+      "verdict_agrees": true
+    },
+    {
+      "id": "750",
+      "missed": [],
+      "extra": [],
+      "verdict_agrees": true
+    },
+    {
+      "id": "754",
+      "missed": [],
+      "extra": [],
+      "verdict_agrees": true
+    },
+    {
+      "id": "759",
+      "missed": [],
+      "extra": [],
+      "verdict_agrees": true
+    },
+    {
+      "id": "763",
+      "missed": [],
+      "extra": [],
+      "verdict_agrees": true
+    },
+    {
+      "id": "769",
+      "missed": [],
+      "extra": [],
+      "verdict_agrees": true
+    },
+    {
+      "id": "775",
+      "missed": [],
+      "extra": [],
+      "verdict_agrees": true
+    },
+    {
+      "id": "791",
+      "missed": [],
+      "extra": [],
+      "verdict_agrees": true
+    },
+    {
+      "id": "799",
+      "missed": [],
+      "extra": [],
+      "verdict_agrees": true
+    },
+    {
+      "id": "802",
+      "missed": [],
+      "extra": [],
+      "verdict_agrees": true
+    },
+    {
+      "id": "809",
+      "missed": [
+        "View→Controller"
+      ],
+      "extra": [],
+      "verdict_agrees": true
+    },
+    {
+      "id": "810",
+      "missed": [],
+      "extra": [],
+      "verdict_agrees": true
+    },
+    {
+      "id": "812",
+      "missed": [],
+      "extra": [],
+      "verdict_agrees": true
+    },
+    {
+      "id": "817",
+      "missed": [],
+      "extra": [],
+      "verdict_agrees": true
+    },
+    {
+      "id": "821",
+      "missed": [],
+      "extra": [],
+      "verdict_agrees": true
+    },
+    {
+      "id": "833",
+      "missed": [],
+      "extra": [],
+      "verdict_agrees": true
+    },
+    {
+      "id": "837",
+      "missed": [],
+      "extra": [],
+      "verdict_agrees": true
+    },
+    {
+      "id": "841",
+      "missed": [],
+      "extra": [],
+      "verdict_agrees": true
+    },
+    {
+      "id": "843",
+      "missed": [],
+      "extra": [],
+      "verdict_agrees": true
+    },
+    {
+      "id": "850",
+      "missed": [],
+      "extra": [],
+      "verdict_agrees": true
+    },
+    {
+      "id": "851",
+      "missed": [],
+      "extra": [],
+      "verdict_agrees": true
+    },
+    {
+      "id": "865",
+      "missed": [],
+      "extra": [],
+      "verdict_agrees": true
+    },
+    {
+      "id": "873",
+      "missed": [],
+      "extra": [],
+      "verdict_agrees": true
+    },
+    {
+      "id": "874",
+      "missed": [],
+      "extra": [],
+      "verdict_agrees": true
+    },
+    {
+      "id": "875",
+      "missed": [],
+      "extra": [],
+      "verdict_agrees": true
+    },
+    {
+      "id": "878",
+      "missed": [],
+      "extra": [],
+      "verdict_agrees": true
+    },
+    {
+      "id": "898",
+      "missed": [],
+      "extra": [],
+      "verdict_agrees": true
+    },
+    {
+      "id": "936",
+      "missed": [],
+      "extra": [],
+      "verdict_agrees": true
+    },
+    {
+      "id": "986",
+      "missed": [],
+      "extra": [],
+      "verdict_agrees": true
+    },
+    {
+      "id": "1010",
+      "missed": [],
+      "extra": [],
+      "verdict_agrees": true
+    },
+    {
+      "id": "1056",
+      "missed": [
+        "ChartGenerationService→CSVFileService",
+        "ChartHistoryService→ChartGenerationService"
+      ],
+      "extra": [],
+      "verdict_agrees": true
+    },
+    {
+      "id": "1066",
+      "missed": [
+        "chartgen→charttemplate",
+        "storage→charttemplate",
+        "validation→charttemplate"
+      ],
+      "extra": [],
+      "verdict_agrees": true
+    },
+    {
+      "id": "1090",
+      "missed": [],
+      "extra": [],
+      "verdict_agrees": true
+    },
+    {
+      "id": "1152",
+      "missed": [
+        "Controller→Model"
+      ],
+      "extra": [],
+      "verdict_agrees": true
+    },
+    {
+      "id": "1177",
+      "missed": [],
+      "extra": [
+        "UserInterfaceService→<global>"
+      ],
+      "verdict_agrees": true
+    },
+    {
+      "id": "1206",
+      "missed": [],
+      "extra": [],
+      "verdict_agrees": true
+    },
+    {
+      "id": "1252",
+      "missed": [],
+      "extra": [],
+      "verdict_agrees": true
+    }
+  ]
+}

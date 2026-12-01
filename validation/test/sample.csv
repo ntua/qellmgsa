@@ -1,0 +1,251 @@
+id,project,architecture,model,prompt_type,temperature,header_path,annotated_namespace_edges
+3,DCC,3tier,gpt5.2,frnfr,0.0,headers/3.hpp,Business→Data; Presentation→Business
+7,DCC,3tier,gpt5.2,frnfr,0.2,headers/7.hpp,Business→Data; Data→Business; Presentation→Business
+14,DCC,3tier,gpt5.2,frnfr,0.5,headers/14.hpp,Business→Data; Presentation→Business
+17,DCC,3tier,gpt5.2,srs,0.0,headers/17.hpp,Business→Data; Presentation→Business
+24,DCC,3tier,gpt5.2,srs,0.2,headers/24.hpp,Business→Data; Presentation→Business
+27,DCC,3tier,gpt5.2,srs,0.5,headers/27.hpp,Business→Data; Presentation→Business
+32,DCC,client-server,gpt5.2,frnfr,0.0,headers/32.hpp,Client→Server
+34,DCC,client-server,gpt5.2,frnfr,0.0,headers/34.hpp,Client→Server
+39,DCC,client-server,gpt5.2,frnfr,0.2,headers/39.hpp,Client→Server
+42,DCC,client-server,gpt5.2,frnfr,0.5,headers/42.hpp,Client→Server
+43,DCC,client-server,gpt5.2,frnfr,0.5,headers/43.hpp,Client→Server
+58,DCC,client-server,gpt5.2,srs,0.5,headers/58.hpp,Client→Server
+68,DCC,mvc,gpt5.2,frnfr,0.2,headers/68.hpp,Controller→Model; Controller→View
+77,DCC,mvc,gpt5.2,srs,0.0,headers/77.hpp,Controller→Model; Controller→View; View→Controller
+81,DCC,mvc,gpt5.2,srs,0.2,headers/81.hpp,Controller→Model; Controller→View
+86,DCC,mvc,gpt5.2,srs,0.5,headers/86.hpp,Controller→Model; Controller→View
+87,DCC,mvc,gpt5.2,srs,0.5,headers/87.hpp,Controller→Model; Controller→View
+89,DCC,mvc,gpt5.2,srs,0.5,headers/89.hpp,Controller→Model; Controller→View; View→Controller; View→Model
+92,DCC,microservices,gpt5.2,frnfr,0.0,headers/92.hpp,ui_service→conversion_service; ui_service→storage_service
+93,DCC,microservices,gpt5.2,frnfr,0.0,headers/93.hpp,gateway→conversion; gateway→storage
+95,DCC,microservices,gpt5.2,frnfr,0.0,headers/95.hpp,coordination_service→conversion_service; coordination_service→storage_service
+106,DCC,microservices,gpt5.2,srs,0.0,headers/106.hpp,gateway→coord; gateway→service; persistence→coord; service→coord; service→persistence
+111,DCC,microservices,gpt5.2,srs,0.2,headers/111.hpp,coordinate_group_service→conversion_service; coordinate_group_service→storage_service
+115,DCC,microservices,gpt5.2,srs,0.2,headers/115.hpp,coordgroups→conversion; coordgroups→storage
+124,MYCHARTS,3tier,gpt5.2,frnfr,0.0,headers/124.hpp,Business→Data; Presentation→Business; Presentation→Data
+132,MYCHARTS,3tier,gpt5.2,frnfr,0.5,headers/132.hpp,Business→Data; Presentation→Business; Presentation→Data
+133,MYCHARTS,3tier,gpt5.2,frnfr,0.5,headers/133.hpp,Business→Data; Presentation→Business
+135,MYCHARTS,3tier,gpt5.2,frnfr,0.5,headers/135.hpp,Business→Data; Presentation→Business; Presentation→Data
+143,MYCHARTS,3tier,gpt5.2,srs,0.2,headers/143.hpp,Business→Data; Presentation→Business; Presentation→Data
+145,MYCHARTS,3tier,gpt5.2,srs,0.2,headers/145.hpp,Business→Data; Presentation→Business
+156,MYCHARTS,microservices,gpt5.2,frnfr,0.2,headers/156.hpp,ChartService→CsvService; ChartService→TemplateService; CommonGateway→AuthService; CsvService→TemplateService; DashboardService→ChartService; DashboardService→TemplateService; DashboardService→UserService
+159,MYCHARTS,microservices,gpt5.2,frnfr,0.2,headers/159.hpp,
+160,MYCHARTS,microservices,gpt5.2,frnfr,0.2,headers/160.hpp,BillingService→UserService; ChartService→DashboardService; ChartService→StorageService; ChartService→TemplateService; ChartService→UploadValidationService; ChartService→UserService; UploadValidationService→TemplateService
+163,MYCHARTS,microservices,gpt5.2,frnfr,0.5,headers/163.hpp,ChartService→StorageService; ChartService→TemplateService; CsvService→TemplateService; DashboardService→ChartService; DashboardService→TemplateService
+175,MYCHARTS,microservices,gpt5.2,srs,0.2,headers/175.hpp,BillingService→NotificationService; BillingService→UserService; ChartService→TemplateService; ChartService→UserService; UserService→AuthService
+177,MYCHARTS,microservices,gpt5.2,srs,0.5,headers/177.hpp,BillingService→UserService; ChartService→ExportService; ChartService→TemplateService; ChartService→UserService; GatewayService→AuthService; GatewayService→BillingService; GatewayService→ChartService; GatewayService→ExportService; GatewayService→TemplateService; GatewayService→UserService
+182,DCC,3tier,claude,frnfr,0.0,headers/182.hpp,Business→Data; Presentation→Business
+187,DCC,3tier,claude,frnfr,0.2,headers/187.hpp,Business→Data; Presentation→Business
+193,DCC,3tier,claude,frnfr,0.5,headers/193.hpp,Business→Data; Presentation→Business
+195,DCC,3tier,claude,frnfr,0.5,headers/195.hpp,Business→Data; Presentation→Business
+199,DCC,3tier,claude,srs,0.0,headers/199.hpp,Business→Data; Presentation→Business; Presentation→Data
+208,DCC,3tier,claude,srs,0.5,headers/208.hpp,Business→Data; Presentation→Business
+214,DCC,client-server,claude,frnfr,0.0,headers/214.hpp,Client→Server
+228,DCC,client-server,claude,srs,0.0,headers/228.hpp,
+237,DCC,client-server,claude,srs,0.5,headers/237.hpp,
+239,DCC,client-server,claude,srs,0.5,headers/239.hpp,
+240,DCC,client-server,claude,srs,0.5,headers/240.hpp,
+250,DCC,mvc,claude,frnfr,0.2,headers/250.hpp,Controller→Model; Controller→View; View→Controller; View→Model
+252,DCC,mvc,claude,frnfr,0.5,headers/252.hpp,Controller→Model; Controller→View; View→Controller; View→Model
+254,DCC,mvc,claude,frnfr,0.5,headers/254.hpp,Controller→Model; Controller→View; View→Controller
+261,DCC,mvc,claude,srs,0.2,headers/261.hpp,Controller→Model; Controller→View; View→Controller; View→Model
+262,DCC,mvc,claude,srs,0.2,headers/262.hpp,Controller→Model; Controller→View; View→Controller; View→Model
+267,DCC,mvc,claude,srs,0.5,headers/267.hpp,Controller→Model; Controller→View; View→Controller; View→Model
+277,DCC,microservices,claude,frnfr,0.2,headers/277.hpp,CoordinateGatewayService→CoordinateConversionService; CoordinateGatewayService→CoordinateStorageService
+280,DCC,microservices,claude,frnfr,0.2,headers/280.hpp,
+284,DCC,microservices,claude,frnfr,0.5,headers/284.hpp,APIGatewayService→CoordinateConversionService; APIGatewayService→CoordinateStorageService
+288,DCC,microservices,claude,srs,0.0,headers/288.hpp,
+294,DCC,microservices,claude,srs,0.2,headers/294.hpp,CoordinateService→ConversionService; CoordinateService→DataService; GatewayService→CoordinateService
+295,DCC,microservices,claude,srs,0.2,headers/295.hpp,CoordinateService→ConversionService; CoordinateService→DataService; GatewayService→CoordinateService
+301,MYCHARTS,3tier,claude,frnfr,0.0,headers/301.hpp,Business→Data; Presentation→Business; Presentation→Data
+302,MYCHARTS,3tier,claude,frnfr,0.0,headers/302.hpp,Business→Data; Presentation→Business; Presentation→Data
+311,MYCHARTS,3tier,claude,frnfr,0.5,headers/311.hpp,Business→Data; Presentation→Business; Presentation→Data
+317,MYCHARTS,3tier,claude,srs,0.0,headers/317.hpp,Business→Data; Presentation→Business
+321,MYCHARTS,3tier,claude,srs,0.2,headers/321.hpp,Business→Data; Presentation→Business
+325,MYCHARTS,3tier,claude,srs,0.2,headers/325.hpp,Business→Data; Presentation→Business
+347,MYCHARTS,microservices,claude,srs,0.0,headers/347.hpp,
+350,MYCHARTS,microservices,claude,srs,0.0,headers/350.hpp,ChartGenerationService→TemplateService
+351,MYCHARTS,microservices,claude,srs,0.2,headers/351.hpp,
+354,MYCHARTS,microservices,claude,srs,0.2,headers/354.hpp,
+356,MYCHARTS,microservices,claude,srs,0.5,headers/356.hpp,
+357,MYCHARTS,microservices,claude,srs,0.5,headers/357.hpp,
+363,DCC,3tier,gemini,frnfr,0.0,headers/363.hpp,Business→Data; Presentation→Business
+371,DCC,3tier,gemini,frnfr,0.5,headers/371.hpp,Business→Data; Presentation→Business
+372,DCC,3tier,gemini,frnfr,0.5,headers/372.hpp,Business→Data; Presentation→Business
+377,DCC,3tier,gemini,srs,0.0,headers/377.hpp,Business→Data; Presentation→Business
+379,DCC,3tier,gemini,srs,0.0,headers/379.hpp,Business→Data; Presentation→Business
+389,DCC,3tier,gemini,srs,0.5,headers/389.hpp,Business→Data; Presentation→Business
+391,DCC,client-server,gemini,frnfr,0.0,headers/391.hpp,Client→Server
+393,DCC,client-server,gemini,frnfr,0.0,headers/393.hpp,Client→Server
+409,DCC,client-server,gemini,srs,0.0,headers/409.hpp,
+415,DCC,client-server,gemini,srs,0.2,headers/415.hpp,
+416,DCC,client-server,gemini,srs,0.5,headers/416.hpp,Client→Server
+419,DCC,client-server,gemini,srs,0.5,headers/419.hpp,
+422,DCC,mvc,gemini,frnfr,0.0,headers/422.hpp,Controller→Model; Controller→View; View→Model
+426,DCC,mvc,gemini,frnfr,0.2,headers/426.hpp,Controller→Model; Controller→View; View→Controller; View→Model
+434,DCC,mvc,gemini,frnfr,0.5,headers/434.hpp,Controller→Model; Controller→View; View→Controller; View→Model
+438,DCC,mvc,gemini,srs,0.0,headers/438.hpp,Controller→Model; Controller→View; View→Model
+444,DCC,mvc,gemini,srs,0.2,headers/444.hpp,Controller→Model; Controller→View; View→Controller; View→Model
+446,DCC,mvc,gemini,srs,0.5,headers/446.hpp,Controller→Model; Controller→View; View→Controller; View→Model
+461,DCC,microservices,gemini,frnfr,0.5,headers/461.hpp,CoordinateService→ConversionService
+464,DCC,microservices,gemini,frnfr,0.5,headers/464.hpp,ConversionService→CoordinateGroupService; CoordinateGroupService→ConversionService
+469,DCC,microservices,gemini,srs,0.0,headers/469.hpp,CoordinateGroupManagementService→CoordinateConversionService; CoordinateGroupManagementService→DatabaseService; DatabaseService→CoordinateGroupManagementService
+470,DCC,microservices,gemini,srs,0.0,headers/470.hpp,CoordinateGroupManagementService→CoordinateConversionService; CoordinateGroupManagementService→PersistenceService; PersistenceService→CoordinateGroupManagementService
+476,DCC,microservices,gemini,srs,0.5,headers/476.hpp,ClientService→CoordinateService; CoordinateService→PersistenceService; PersistenceService→CoordinateService
+479,DCC,microservices,gemini,srs,0.5,headers/479.hpp,APIGatewayService→CoordinateGroupManagerService; CoordinateGroupManagerService→CoordinateConverterService; CoordinateGroupManagerService→PersistenceService; PersistenceService→CoordinateGroupManagerService
+482,MYCHARTS,3tier,gemini,frnfr,0.0,headers/482.hpp,Business→Data; Presentation→Business; Presentation→Data
+491,MYCHARTS,3tier,gemini,frnfr,0.5,headers/491.hpp,Business→Data; Presentation→Business; Presentation→Data
+494,MYCHARTS,3tier,gemini,frnfr,0.5,headers/494.hpp,Business→Data; Presentation→Business
+500,MYCHARTS,3tier,gemini,srs,0.0,headers/500.hpp,Business→Data; Presentation→Business; Presentation→Data
+508,MYCHARTS,3tier,gemini,srs,0.5,headers/508.hpp,Business→Data; Presentation→Business; Presentation→Data
+510,MYCHARTS,3tier,gemini,srs,0.5,headers/510.hpp,Business→Data; Presentation→Business
+514,MYCHARTS,microservices,gemini,frnfr,0.0,headers/514.hpp,ChartGeneration→ChartTemplate; ChartStorage→ChartGeneration; ChartStorage→ChartTemplate; UserDashboard→ChartGeneration
+517,MYCHARTS,microservices,gemini,frnfr,0.2,headers/517.hpp,AuthService→UserProfileService; ChartGenerationService→ChartStorageService; ChartGenerationService→DashboardService; ChartGenerationService→QuotaService; ChartGenerationService→TemplateService; DashboardService→ChartStorageService; PaymentService→QuotaService; UserProfileService→QuotaService
+520,MYCHARTS,microservices,gemini,frnfr,0.2,headers/520.hpp,AuthenticationService→UserProfileService; ChartGenerationService→ChartStorageService; ChartGenerationService→ChartTemplateService; ChartGenerationService→QuotaService; DashboardService→ChartStorageService; DashboardService→QuotaService; DashboardService→UserProfileService; PaymentService→QuotaService; QuotaService→UserProfileService; UserProfileService→AuthenticationService; UserProfileService→QuotaService
+529,MYCHARTS,microservices,gemini,srs,0.0,headers/529.hpp,
+533,MYCHARTS,microservices,gemini,srs,0.2,headers/533.hpp,APIGatewayService→ChartGenerationService; APIGatewayService→ChartStorageService; APIGatewayService→PaymentService; APIGatewayService→UserManagementService; ChartGenerationService→UserManagementService; FrontendService→ChartStorageService; FrontendService→PaymentService; FrontendService→UserManagementService; PaymentService→UserManagementService
+534,MYCHARTS,microservices,gemini,srs,0.2,headers/534.hpp,ChartGeneration→ChartStorage; ChartGeneration→UserManagement; Payment→UserManagement
+542,DCC,3tier,grok,frnfr,0.0,headers/542.hpp,Business→Data; Presentation→Business
+543,DCC,3tier,grok,frnfr,0.0,headers/543.hpp,Business→Data; Data→Business; Presentation→Business
+544,DCC,3tier,grok,frnfr,0.0,headers/544.hpp,Business→Data; Data→Business; Presentation→Business
+556,DCC,3tier,grok,srs,0.0,headers/556.hpp,Business→Data; Presentation→Business; Presentation→Data
+558,DCC,3tier,grok,srs,0.0,headers/558.hpp,Business→Data; Presentation→Business
+568,DCC,3tier,grok,srs,0.5,headers/568.hpp,Business→Data; Data→Business; Presentation→Business
+571,DCC,client-server,grok,frnfr,0.0,headers/571.hpp,Client→Server
+578,DCC,client-server,grok,frnfr,0.2,headers/578.hpp,Client→Server
+579,DCC,client-server,grok,frnfr,0.2,headers/579.hpp,Client→Server
+586,DCC,client-server,grok,srs,0.0,headers/586.hpp,
+594,DCC,client-server,grok,srs,0.2,headers/594.hpp,Client→Server
+595,DCC,client-server,grok,srs,0.2,headers/595.hpp,
+604,DCC,mvc,grok,frnfr,0.0,headers/604.hpp,Controller→Model; Controller→View; View→Controller; View→Model
+609,DCC,mvc,grok,frnfr,0.2,headers/609.hpp,Controller→Model; Controller→View; View→Controller; View→Model
+615,DCC,mvc,grok,frnfr,0.5,headers/615.hpp,Controller→Model; Controller→View; View→Model
+620,DCC,mvc,grok,srs,0.0,headers/620.hpp,Controller→Model; Controller→View; View→Controller; View→Model
+622,DCC,mvc,grok,srs,0.2,headers/622.hpp,Controller→Model; Controller→View; View→Controller; View→Model
+628,DCC,mvc,grok,srs,0.5,headers/628.hpp,Controller→Model; Controller→View; View→Controller; View→Model
+632,DCC,microservices,grok,frnfr,0.0,headers/632.hpp,business→conversion; business→storage; conversion→business; frontend→business; storage→business
+640,DCC,microservices,grok,frnfr,0.2,headers/640.hpp,ManagementMicroservice→ConversionMicroservice; ManagementMicroservice→StorageMicroservice; StorageMicroservice→ManagementMicroservice; UIMicroservice→ManagementMicroservice
+645,DCC,microservices,grok,frnfr,0.5,headers/645.hpp,ConversionMicroservice→ManagementMicroservice; ManagementMicroservice→ConversionMicroservice; ManagementMicroservice→StorageMicroservice; StorageMicroservice→ManagementMicroservice; UIMicroservice→ManagementMicroservice
+653,DCC,microservices,grok,srs,0.2,headers/653.hpp,StorageMicroservice→ConversionMicroservice; UIMicroservice→ConversionMicroservice; UIMicroservice→StorageMicroservice
+657,DCC,microservices,grok,srs,0.5,headers/657.hpp,DatabaseService→ConversionService; ManagementService→ConversionService
+659,DCC,microservices,grok,srs,0.5,headers/659.hpp,ConversionMicroservice→GatewayMicroservice; DatabaseMicroservice→GatewayMicroservice; GatewayMicroservice→ConversionMicroservice; GatewayMicroservice→DatabaseMicroservice
+665,MYCHARTS,3tier,grok,frnfr,0.0,headers/665.hpp,Business→Data; Presentation→Business
+676,MYCHARTS,3tier,grok,srs,0.0,headers/676.hpp,Business→Data; Presentation→Business
+677,MYCHARTS,3tier,grok,srs,0.0,headers/677.hpp,Business→Data; Presentation→Business
+678,MYCHARTS,3tier,grok,srs,0.0,headers/678.hpp,Business→Data; Presentation→Business
+684,MYCHARTS,3tier,grok,srs,0.2,headers/684.hpp,Business→Data; Presentation→Business
+686,MYCHARTS,3tier,grok,srs,0.5,headers/686.hpp,Business→Data; Presentation→Business
+695,MYCHARTS,microservices,grok,frnfr,0.0,headers/695.hpp,AuthenticationMicroservice→UserMicroservice; ChartMicroservice→StorageMicroservice; ChartMicroservice→UserMicroservice; PaymentMicroservice→UserMicroservice; UserMicroservice→StorageMicroservice
+697,MYCHARTS,microservices,grok,frnfr,0.2,headers/697.hpp,AuthMicroservice→UserMicroservice; ChartMicroservice→StorageMicroservice; ChartMicroservice→UserMicroservice; DashboardMicroservice→ChartMicroservice; DashboardMicroservice→StorageMicroservice; DashboardMicroservice→UserMicroservice; PaymentMicroservice→UserMicroservice; StorageMicroservice→ChartMicroservice
+701,MYCHARTS,microservices,grok,frnfr,0.5,headers/701.hpp,chart→user; payment→user; user→auth
+705,MYCHARTS,microservices,grok,frnfr,0.5,headers/705.hpp,Authentication→UserManagement; ChartManagement→UserManagement; Dashboard→ChartManagement; Dashboard→UserManagement; Payment→UserManagement
+706,MYCHARTS,microservices,grok,srs,0.0,headers/706.hpp,Authentication→UserProfile; Chart→UserProfile; Payment→UserProfile
+717,MYCHARTS,microservices,grok,srs,0.5,headers/717.hpp,AuthService→UserService; ChartService→UserService; PaymentService→UserService
+730,DCC,3tier,mistral,frnfr,0.2,headers/730.hpp,Business→Data; Presentation→Business; Presentation→Data
+732,DCC,3tier,mistral,frnfr,0.5,headers/732.hpp,Business→Data; Presentation→Business
+736,DCC,3tier,mistral,srs,0.0,headers/736.hpp,Business→Data; Presentation→Business
+738,DCC,3tier,mistral,srs,0.0,headers/738.hpp,Business→Data; Presentation→Business
+745,DCC,3tier,mistral,srs,0.2,headers/745.hpp,Business→Data; Presentation→Business
+749,DCC,3tier,mistral,srs,0.5,headers/749.hpp,Business→Data; Presentation→Business
+752,DCC,client-server,mistral,frnfr,0.0,headers/752.hpp,Client→Server
+761,DCC,client-server,mistral,frnfr,0.5,headers/761.hpp,Client→Server
+762,DCC,client-server,mistral,frnfr,0.5,headers/762.hpp,
+764,DCC,client-server,mistral,frnfr,0.5,headers/764.hpp,Client→Server
+770,DCC,client-server,mistral,srs,0.0,headers/770.hpp,
+778,DCC,client-server,mistral,srs,0.5,headers/778.hpp,
+788,DCC,mvc,mistral,frnfr,0.2,headers/788.hpp,Controller→Model; Controller→View; View→Model
+789,DCC,mvc,mistral,frnfr,0.2,headers/789.hpp,Controller→Model; Controller→View; View→Model
+792,DCC,mvc,mistral,frnfr,0.5,headers/792.hpp,Controller→Model; Controller→View; View→Model
+795,DCC,mvc,mistral,frnfr,0.5,headers/795.hpp,Controller→Model; Controller→View; View→Model
+796,DCC,mvc,mistral,srs,0.0,headers/796.hpp,Controller→Model; Controller→View; View→Model
+800,DCC,mvc,mistral,srs,0.0,headers/800.hpp,Controller→Model; Controller→View; View→Model
+814,DCC,microservices,mistral,frnfr,0.0,headers/814.hpp,DatabaseService→CoordinateConversionService; UserInterfaceService→CoordinateConversionService; UserInterfaceService→DatabaseService
+822,DCC,microservices,mistral,frnfr,0.5,headers/822.hpp,DatabaseService→CoordinateConversionService; UserInterfaceService→CoordinateConversionService; UserInterfaceService→DatabaseService
+832,DCC,microservices,mistral,srs,0.2,headers/832.hpp,APIService→DatabaseService; DatabaseService→CoordinateConversionService; GUIService→APIService
+834,DCC,microservices,mistral,srs,0.2,headers/834.hpp,ApiService→CoordinateConversionService; ApiService→DatabaseService; ClientService→ApiService; ClientService→CoordinateConversionService; DatabaseService→CoordinateConversionService
+835,DCC,microservices,mistral,srs,0.2,headers/835.hpp,DataAccessService→CoordinateConversionService; UserInterfaceService→CoordinateConversionService; UserInterfaceService→DataAccessService
+838,DCC,microservices,mistral,srs,0.5,headers/838.hpp,APIService→DatabaseService; DatabaseService→CoordinateConversionService; GUIService→APIService
+845,MYCHARTS,3tier,mistral,frnfr,0.0,headers/845.hpp,Business→Data; Presentation→Business
+852,MYCHARTS,3tier,mistral,frnfr,0.5,headers/852.hpp,Business→Data; Presentation→Business
+860,MYCHARTS,3tier,mistral,srs,0.0,headers/860.hpp,Business→Data; Presentation→Data
+862,MYCHARTS,3tier,mistral,srs,0.2,headers/862.hpp,Business→Data; Presentation→Business
+867,MYCHARTS,3tier,mistral,srs,0.5,headers/867.hpp,Business→Data; Presentation→Business
+870,MYCHARTS,3tier,mistral,srs,0.5,headers/870.hpp,Business→Data; Presentation→Data
+879,MYCHARTS,microservices,mistral,frnfr,0.2,headers/879.hpp,ChartService→AuthService; ChartService→TemplateService; DashboardService→AuthService; DashboardService→TemplateService; PaymentService→AuthService; StorageService→AuthService
+884,MYCHARTS,microservices,mistral,frnfr,0.5,headers/884.hpp,ChartService→TemplateService
+887,MYCHARTS,microservices,mistral,srs,0.0,headers/887.hpp,ChartService→TemplateService; UserService→AuthService
+889,MYCHARTS,microservices,mistral,srs,0.0,headers/889.hpp,UserService→AuthService
+892,MYCHARTS,microservices,mistral,srs,0.2,headers/892.hpp,ApiGateway→AuthService; ApiGateway→ChartService; ApiGateway→PaymentService; ApiGateway→UserService
+900,MYCHARTS,microservices,mistral,srs,0.5,headers/900.hpp,DataService→ChartService; FrontendService→AuthService; FrontendService→ChartService; FrontendService→PaymentService; MicroserviceCoordination→AuthService; MicroserviceCoordination→ChartService; MicroserviceCoordination→DataService; MicroserviceCoordination→PaymentService; MicroserviceCoordination→UserService; UserService→AuthService; UserService→ChartService
+901,DCC,3tier,qwen,frnfr,0.0,headers/901.hpp,Business→Data; Presentation→Business
+912,DCC,3tier,qwen,frnfr,0.5,headers/912.hpp,Business→Data; Presentation→Business
+916,DCC,3tier,qwen,srs,0.0,headers/916.hpp,Business→Data; Presentation→Business; Presentation→Data
+922,DCC,3tier,qwen,srs,0.2,headers/922.hpp,Business→Data; Presentation→Business; Presentation→Data
+926,DCC,3tier,qwen,srs,0.5,headers/926.hpp,Business→Data; Presentation→Business
+930,DCC,3tier,qwen,srs,0.5,headers/930.hpp,Business→Data; Presentation→Business
+932,DCC,client-server,qwen,frnfr,0.0,headers/932.hpp,Client→Server
+937,DCC,client-server,qwen,frnfr,0.2,headers/937.hpp,Client→Server
+938,DCC,client-server,qwen,frnfr,0.2,headers/938.hpp,
+946,DCC,client-server,qwen,srs,0.0,headers/946.hpp,
+953,DCC,client-server,qwen,srs,0.2,headers/953.hpp,Client→Server; Server→Client
+957,DCC,client-server,qwen,srs,0.5,headers/957.hpp,Server→Client
+962,DCC,mvc,qwen,frnfr,0.0,headers/962.hpp,Controller→Model; Controller→View; View→Model
+968,DCC,mvc,qwen,frnfr,0.2,headers/968.hpp,Controller→Model; Controller→View; View→Model
+975,DCC,mvc,qwen,frnfr,0.5,headers/975.hpp,Controller→Model; Controller→View; View→Model
+979,DCC,mvc,qwen,srs,0.0,headers/979.hpp,Controller→Model; Controller→View; View→Model
+988,DCC,mvc,qwen,srs,0.5,headers/988.hpp,Controller→Model; View→Controller; View→Model
+990,DCC,mvc,qwen,srs,0.5,headers/990.hpp,Controller→Model; Controller→View; View→Model
+998,DCC,microservices,qwen,frnfr,0.2,headers/998.hpp,DccCoordService→DccDbService; DccDbService→DccCoordService; DccFrontend→DccCoordService
+1001,DCC,microservices,qwen,frnfr,0.5,headers/1001.hpp,repository→model; service→model; service→repository; ui→service
+1002,DCC,microservices,qwen,frnfr,0.5,headers/1002.hpp,DccFrontend→DccCoordination; DccPersistence→DccCoordination
+1003,DCC,microservices,qwen,frnfr,0.5,headers/1003.hpp,DccPersistenceService→DccCoordinationService
+1005,DCC,microservices,qwen,frnfr,0.5,headers/1005.hpp,ApiGatewayService→CoordService; DatabaseService→CoordService; FrontendService→ApiGatewayService
+1025,MYCHARTS,3tier,qwen,frnfr,0.0,headers/1025.hpp,Business→Data; Presentation→Data
+1028,MYCHARTS,3tier,qwen,frnfr,0.2,headers/1028.hpp,Business→Data
+1039,MYCHARTS,3tier,qwen,srs,0.0,headers/1039.hpp,Business→Data
+1043,MYCHARTS,3tier,qwen,srs,0.2,headers/1043.hpp,Business→Data; Presentation→Business
+1048,MYCHARTS,3tier,qwen,srs,0.5,headers/1048.hpp,Business→Data; Presentation→Data
+1049,MYCHARTS,3tier,qwen,srs,0.5,headers/1049.hpp,Business→Data; Presentation→Data
+1052,MYCHARTS,microservices,qwen,frnfr,0.0,headers/1052.hpp,api→auth; api→chart; api→dashboard; api→payment; api→quota; api→storage; api→user; api→validation; user→auth; validation→chart
+1061,MYCHARTS,microservices,qwen,frnfr,0.5,headers/1061.hpp,chart→file; dashboard→file; dashboard→storage; dashboard→user; storage→file
+1062,MYCHARTS,microservices,qwen,frnfr,0.5,headers/1062.hpp,UI→ChartTemplate
+1067,MYCHARTS,microservices,qwen,srs,0.0,headers/1067.hpp,chartgen→charttemplate; storage→charttemplate; validation→charttemplate
+1072,MYCHARTS,microservices,qwen,srs,0.2,headers/1072.hpp,dashboard→auth; dashboard→chartgen; storage→chartgen
+1074,MYCHARTS,microservices,qwen,srs,0.2,headers/1074.hpp,chart→csv; dashboard→auth; dashboard→chart; dashboard→quota
+1085,DCC,3tier,deepseek,frnfr,0.0,headers/1085.hpp,Business→Data; Presentation→Business
+1091,DCC,3tier,deepseek,frnfr,0.5,headers/1091.hpp,Business→Data; Presentation→Business
+1094,DCC,3tier,deepseek,frnfr,0.5,headers/1094.hpp,Business→Data; Presentation→Data
+1101,DCC,3tier,deepseek,srs,0.2,headers/1101.hpp,Business→Data; Presentation→Data
+1104,DCC,3tier,deepseek,srs,0.2,headers/1104.hpp,Business→Data
+1105,DCC,3tier,deepseek,srs,0.2,headers/1105.hpp,Business→Data
+1111,DCC,client-server,deepseek,frnfr,0.0,headers/1111.hpp,Server→Client
+1125,DCC,client-server,deepseek,frnfr,0.5,headers/1125.hpp,Server→Client
+1134,DCC,client-server,deepseek,srs,0.2,headers/1134.hpp,Server→Client
+1135,DCC,client-server,deepseek,srs,0.2,headers/1135.hpp,Client→Server; Server→Client
+1139,DCC,client-server,deepseek,srs,0.5,headers/1139.hpp,Server→Client
+1140,DCC,client-server,deepseek,srs,0.5,headers/1140.hpp,Server→Client
+1144,DCC,mvc,deepseek,frnfr,0.0,headers/1144.hpp,Controller→Model; View→Model
+1146,DCC,mvc,deepseek,frnfr,0.2,headers/1146.hpp,Controller→Model; Controller→View; View→Model
+1149,DCC,mvc,deepseek,frnfr,0.2,headers/1149.hpp,Controller→Model; View→Model
+1163,DCC,mvc,deepseek,srs,0.2,headers/1163.hpp,Controller→Model; Controller→View; View→Model
+1164,DCC,mvc,deepseek,srs,0.2,headers/1164.hpp,Controller→Model; Controller→View; View→Model
+1168,DCC,mvc,deepseek,srs,0.5,headers/1168.hpp,Controller→Model; Controller→View; View→Model
+1171,DCC,microservices,deepseek,frnfr,0.0,headers/1171.hpp,DataStorageService→ConversionService; UserInterfaceService→ConversionService
+1176,DCC,microservices,deepseek,frnfr,0.2,headers/1176.hpp,DatabaseService→CoordinationService; UserInterface→CoordinationService
+1179,DCC,microservices,deepseek,frnfr,0.2,headers/1179.hpp,DatabaseManager→CoordinateService; ServiceLayer→CoordinateService
+1186,DCC,microservices,deepseek,srs,0.0,headers/1186.hpp,ClientApplication→PresentationLayer; ClientApplication→ServiceLayer; PresentationLayer→ServiceLayer; ServiceLayer→DataStorage
+1191,DCC,microservices,deepseek,srs,0.2,headers/1191.hpp,DatabaseAccess→DataStorage
+1193,DCC,microservices,deepseek,srs,0.2,headers/1193.hpp,ClientLayer→DataStorage; DatabaseLayer→DataStorage; ServiceLayer→DataStorage
+1204,MYCHARTS,3tier,deepseek,frnfr,0.0,headers/1204.hpp,Business→Data; Presentation→Data
+1219,MYCHARTS,3tier,deepseek,srs,0.0,headers/1219.hpp,Business→Data; Presentation→Data
+1221,MYCHARTS,3tier,deepseek,srs,0.2,headers/1221.hpp,Business→Data; Presentation→Data
+1222,MYCHARTS,3tier,deepseek,srs,0.2,headers/1222.hpp,Business→Data; Presentation→Data
+1228,MYCHARTS,3tier,deepseek,srs,0.5,headers/1228.hpp,Business→Data; Presentation→Data
+1230,MYCHARTS,3tier,deepseek,srs,0.5,headers/1230.hpp,Business→Data; Presentation→Data
+1232,MYCHARTS,microservices,deepseek,frnfr,0.0,headers/1232.hpp,ApiGateway→AuthenticationService; ApiGateway→ChartTemplateService; ApiGateway→UserProfileService
+1239,MYCHARTS,microservices,deepseek,frnfr,0.2,headers/1239.hpp,
+1242,MYCHARTS,microservices,deepseek,frnfr,0.5,headers/1242.hpp,
+1244,MYCHARTS,microservices,deepseek,frnfr,0.5,headers/1244.hpp,
+1245,MYCHARTS,microservices,deepseek,frnfr,0.5,headers/1245.hpp,ServiceLayer→AuthenticationService; ServiceLayer→ChartGeneration; ServiceLayer→ChartTemplates; ServiceLayer→DashboardUI; ServiceLayer→DataUpload; ServiceLayer→PaymentGateway; ServiceLayer→QuotaManagement; ServiceLayer→StorageService; ServiceLayer→UserManagement
+1248,MYCHARTS,microservices,deepseek,srs,0.0,headers/1248.hpp,GoogleAuth→AuthService; UserInterface→AuthService; UserInterface→ChartService; UserInterface→QuotaService

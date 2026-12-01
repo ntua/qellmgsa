@@ -1,0 +1,4 @@
+libclang==18.1.1
+pytest
+pandas
+tabulate

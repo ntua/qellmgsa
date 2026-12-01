@@ -1,0 +1,2375 @@
+prompt_id,project,architecture,prompt_type,runs,prompt
+P01,DCC,3tier,frnfr,105,"TASK DESCRIPTION:
+
+You are tasked with processing a software description and its requirements to generate a class diagram using c++ architecture as code. The class diagram should respect the requested software architecture, define all necessary classes, and accurately represent associations between them.
+
+----------------------------------------------------------------------------------
+
+DESCRIPTION AND FUNCTIONAL / NON FUNCTIONAL REQUIREMENTS:
+
+The Dummy Coordination Conversion (DCC) Application is a software system that manages coordinate groups in both Cartesian and polar formats. The system allows users to convert, store, retrieve, modify, and delete coordinate groups.
+
+Functional Requirements:
+
+Coordinate Group Creation:
+
+Users can create a coordinate group consisting of both Cartesian and polar coordinates.
+Input one type of coordinate (either Cartesian or polar), and the software should handle the conversion to the other type.
+A coordinate group consists of:
+Cartesian: (x, y)
+Polar: (r, θ)
+Coordinate Group Storing:
+
+Store coordinate groups in a MySQL database with the following attributes:
+Unique auto-generated identifier (integer).
+User-defined string label for identification.
+Automatically assigned timestamp.
+Coordinate Group Retrieval:
+
+Retrieve coordinate groups either by:
+Label: Search using a user-defined string label.
+View all: Retrieve and display all saved coordinate groups.
+Coordinate Group Modification:
+
+Select and modify details of a coordinate group (Cartesian or polar values, label) and save the updated version.
+Coordinate Group Deletion:
+
+Delete a coordinate group from the database.
+
+Non-Functional Requirements: 
+
+Frontend: Developed using Java with the Swing framework for user interaction.
+Database: MySQL for persistent storage of coordinate groups.
+Communication: Direct method calls between layers.
+
+------------------------------------------------------------------------------------
+
+
+DEMANDED ARCHITECTURE:
+
+The demanded Architecture is: 3-tier
+
+----------------------------------------------------------------------------
+
+FINAL INSTRUCTIONS:
+Generate a class diagram using c++ architecture as code that defines all 
+necessary classes and associations based on the described architecture, 
+requirements, and functionality. Ensure that:
+
+The diagram reflects the separation of concerns based on the requested 
+architecture. Each class is properly defined with attributes and methods.
+
+Use EXACTLY 3 namespaces to organize the classes, strictly aligned with 
+the 3-tier architecture:
+- namespace Data
+- namespace Business
+- namespace Presentation
+
+No additional namespaces are allowed. Every class must belong to exactly 
+one of these three namespaces.
+
+
+
+The c++ code produced follows all the guidelines for one proper c++ header 
+file (no method bodies, no implementation, forward declarations only for 
+cross-namespace dependencies). All the code should be included in one file. 
+Every class should be produced.
+
+STRICT NAMING RULES:
+- Every class name must be UNIQUE across ALL namespaces.
+- Do NOT use the same class name in different namespaces, 
+  even if they serve similar purposes.
+- Prefix class names with their namespace role if needed 
+  to ensure uniqueness:
+  e.g. ClientCoordinateConverter, ServerCoordinateConverter
+
+Return exactly ONE fenced code block:
+```cpp
+   // your code here
+```
+No other text outside the code block."
+P02,DCC,3tier,srs,105,"TASK DESCRIPTION:
+
+You are tasked with processing a software description and its requirements to generate a class diagram using c++ architecture as code. The class diagram should respect the requested software architecture, define all necessary classes, and accurately represent associations between them.
+
+----------------------------------------------------------------------------------
+
+SRS DOCUMENT:
+
+The requirements for the software we want you to design are in the SRS (Software Requirements Specification) here: 
+
+Software Requirements Specification (SRS)
+Dummy Coordinate Converter Application
+1. Introduction
+1.1 Introduction: Purpose of the Software
+The Dummy Coordination Conversion (DCC) Application is an application that manages coordinate groups in Cartesian and Polar formats. The app allows users to input, convert, store, retrieve, modify, and delete coordinate groups.
+
+1.2 Interfaces
+1.2.1 User Interfaces
+The user interacts with the application via a graphical user interface (GUI) developed using Java and the Swing framework. This interface includes all the necessary buttons and controls to implement the use cases outlined below.
+
+2. References - Glossary
+Cartesian Coordinates: A type of coordinate representation that specifies a point's location using two values: 𝑥 (horizontal position) and 𝑦 (vertical position). Example: (x, y).
+
+Polar Coordinates: A type of coordinate representation that specifies a point's location using a radius (𝑟) and an angle (𝜃), measured from the origin. Example: (𝑟, 𝜃).
+
+Coordinate Group: A collection of coordinates that includes both Cartesian and Polar representations.
+
+3. Software Requirements Specifications
+3.1 Use Cases
+The user should be able to perform the following actions: create a coordinate group, modify a coordinate group, delete a coordinate group, view all coordinate groups, and view a specific coordinate group selected by its label. These use cases are illustrated in the use case diagram provided below. Additionally, each use case is elaborated in detail in the subsequent sections.
+
+Use Case Diagram
+@startuml
+left to right direction
+actor ""User"" as user
+rectangle DCC {
+  usecase ""Create Coordinate Group"" as Create
+  usecase ""Modify Coordinate Group"" as Modify
+  usecase ""View All Coordinate Groups"" as ViewAll
+  usecase ""View Coordinate Group by Label"" as ViewOne
+  usecase ""Delete Coordinate Group"" as Delete
+}
+user --> Create
+user --> Modify
+user --> ViewAll
+user --> ViewOne
+user --> Delete
+@enduml
+3.1.1 Use Case 1: (Create Coordinate Group)
+3.1.1.1 Preconditions for Execution
+The sole prerequisite for executing this use case is that the application must be running.
+
+3.1.1.2 Execution Environment
+The execution environment for this use case is the graphical user interface (GUI). This interface provides all the required buttons and controls to facilitate user interactions.
+
+3.1.1.3 Input Data
+The input data consists of the source coordinate type (either Cartesian or Polar) and the corresponding values: (x) and (y) for Cartesian coordinates, or (r) and (\theta) for Polar coordinates. Also, a unique label to identify the coordinate group.
+
+3.1.1.4 Sequence of Actions - Desired Behavior
+The flow of the program in this use case is described by the following actions: Step 1: Choose source coordinate type from drop down menu (either Cartesian or Polar). Step 2: Fill in the values of the coordinates in the corresponding fields. Step 3: Assign a label to the coordinate group by filling the corresponding field. Step 4: Press the ""Add"" button.
+
+Activity Diagram (Create Coordinate Group)
+@startuml
+start
+:Choose type of coordinates (either Cartesian or Polar) from drop down menu;
+:Type in the coordinates in the corresponding fields;
+:Assign a label to the coordinate group;
+:Click on the ""Add"" button;
+if (Are coordinate values and label assigned to the coordinate group) is (yes) then
+:System converts the coordinates to the alternate format; 
+:Coordinate group is inserted into the database;
+else  (no)
+:Corresponding error message is displayed;
+endif
+stop
+@enduml
+3.1.1.5 Output Data
+The newly created coordinate group is stored in the system's database; this includes the source coordinates and the coordinates converted to the alternate format, as well as the label.
+
+3.1.2 Use Case 2: (Modify Coordinate Group)
+3.1.2.1 Preconditions for Execution
+a) an active connection to the database
+b) the existence of the coordinate group that is intended to be modified.
+
+3.1.2.2 Execution Environment
+The execution environment for this use case is the graphical user interface (GUI). This interface provides all the required buttons and controls to facilitate user interactions.
+
+3.1.2.3 Input Data
+The input data consists of a selected coordinate group, the new label, the source coordinate type (either Cartesian or Polar) and the new corresponding values: (x) and (y) for Cartesian coordinates, or (r) and (\theta) for Polar coordinates.
+
+3.1.2.4 Sequence of Actions - Desired Behavior
+The flow of the program in this use case is described by the following actions: Step 1: Choose coordinate group from a list. Step 2: Fill in the new values of the coordinates in the corresponding fields. Step 3: Assign the new label in the corresponding field. Step 4: Press the ""Update"" button in the User Interface.
+
+Activity Diagram (Modify Coordinate Group)
+@startuml
+start
+:Choose coordinates group from list;
+:Type in the new coordinates in the corresponding fields;
+:Assign a new label to the coordinate group;
+:Click on the ""Update"" button;
+if (Are coordinate values and label assigned to the coordinate group) is (yes) then
+:System converts the coordinates to the alternate format; 
+:Coordinate group is updated in the database;
+else  (no)
+:Corresponding error message is displayed;
+endif
+stop
+@enduml
+3.1.2.5 Output Data
+The modified coordinate group is stored in the system's database; this includes the source coordinates and the coordinates converted to the alternate format, as well as the label.
+
+3.1.3 Use Case 3: (View All Coordinate Groups)
+3.1.3.1 Preconditions for Execution
+a) an active connection to the database
+
+3.1.3.2 Execution Environment
+The execution environment for this use case is the graphical user interface (GUI). This interface provides all the required buttons and controls to facilitate user interactions.
+
+3.1.3.3 Input Data
+The is no input data.
+
+3.1.3.4 Sequence of Actions - Desired Behavior
+The flow of the program in this use case is described by the following actions:
+Step 1: Press the ""View All"" button in the User Interface.
+Step 2: Retrieve all stored coordinate groups from the database.
+Step 3: View the list of coordinates.
+
+Activity Diagram (View All Coordinate Groups)
+@startuml
+start
+:Click on the ""View All"" button;
+if (Are there any coordinate groups in the database) is (yes) then
+:Coordinate group list is displayed;
+else  (no)
+:Empty list is displayed;
+endif
+stop
+@enduml
+3.1.3.5 Output Data
+The output data is the list of the coordinate groups in the database.
+
+3.1.4 Use Case 4: (View Coordinate Groups by Label)
+3.1.4.1 Preconditions for Execution
+a) an active connection to the database
+
+3.1.4.2 Execution Environment
+The execution environment for this use case is the graphical user interface (GUI). This interface provides all the required buttons and controls to facilitate user interactions.
+
+3.1.4.3 Input Data
+The input data consists of label to be used as filter for selecting coordinate groups from the database.
+
+3.1.4.4 Sequence of Actions - Desired Behavior
+The flow of the program in this use case is described by the following actions
+Step 1: Type in the label in the corresponding field in the User Interface.
+Step 2: Press the ""Find by Label"" button.
+Step 2: Retrieve the coordinate groups from the database that satisfy the search criteria.
+Step 3: View the retrieved groups of coordinates in a list.
+
+Activity Diagram (View Coordinate Groups by Label)
+@startuml
+start
+:Type in the label of the coordinate group you want to see;
+:Click on the ""View By Label"" button;
+if (Are there any coordinate groups in the database with this label) is (yes) then
+:Coordinate group list is displayed;
+else  (no)
+:Empty list is displayed;
+endif
+stop
+@enduml
+3.1.4.5 Output Data
+The output data is the list of the coordinate groups in the database that satisfy the selection filter.
+
+3.1.5 Use Case 5: (Delete Coordinate Groups)
+3.1.5.1 Preconditions for Execution
+a) an active connection to the database
+b) there is at least one coordinates group in the database
+
+3.1.5.2 Execution Environment
+The execution environment for this use case is the graphical user interface (GUI). This interface provides all the required buttons and controls to facilitate user interactions.
+
+3.1.5.3 Input Data
+The input data consists of the coordinate group that is selected from the list.
+
+3.1.5.4 Sequence of Actions - Desired Behavior
+The flow of the program in this use case is described by the following actions Step 1: Select a coordinate group from the coordinate group list. Step 2: Press the ""Delete"" button.
+
+Activity Diagram (Delete Coordinate Group)
+@startuml
+start
+:Select a coordinate group from the coordinate group list;
+:Press the ""Delete"" button;
+stop
+@enduml
+3.1.5.5 Output Data
+The selected coordinate group is deleted from the system's database.
+
+3.2 Data Requirements
+3.2.1 Data Organization Organization Requirements
+The database must be designed to store the following attributes for each coordinate group:
+
+Auto-generated unique primary key (integer)
+Timestamp (automatically assigned the date and time of group creation)
+Unique user-defined label for identification
+Coordinates in Polar format (r, θ)
+Coordinates in Cartesian format (x,y)
+The following conceptual Entity Relationship Diagram describes the high-level design of the database.
+
+@startchen
+entity CoordinateGroup {
+  ID
+  Timestamp
+  Label
+  Polar Coordinates
+  Cartesian Coordinates
+}
+@endchen
+3.2.2 Data Access Requirements
+The system must be designed to store all data in a MySQL database. The application will connect to the database using a TCP/IP connection.
+
+----------------------------------------------------------------------------------
+
+DEMANDED ARCHITECTURE:
+
+The demanded Architecture is: 3-tier
+
+----------------------------------------------------------------------------
+
+FINAL INSTRUCTIONS:
+Generate a class diagram using c++ architecture as code that defines all 
+necessary classes and associations based on the described architecture, 
+requirements, and functionality. Ensure that:
+
+The diagram reflects the separation of concerns based on the requested 
+architecture. Each class is properly defined with attributes and methods.
+
+Use EXACTLY 3 namespaces to organize the classes, strictly aligned with 
+the 3-tier architecture:
+- namespace Data
+- namespace Business
+- namespace Presentation
+
+No additional namespaces are allowed. Every class must belong to exactly 
+one of these three namespaces.
+
+
+
+The c++ code produced follows all the guidelines for one proper c++ header 
+file (no method bodies, no implementation, forward declarations only for 
+cross-namespace dependencies). All the code should be included in one file. 
+Every class should be produced.
+
+STRICT NAMING RULES:
+- Every class name must be UNIQUE across ALL namespaces.
+- Do NOT use the same class name in different namespaces, 
+  even if they serve similar purposes.
+- Prefix class names with their namespace role if needed 
+  to ensure uniqueness:
+  e.g. ClientCoordinateConverter, ServerCoordinateConverter
+
+Return exactly ONE fenced code block:
+```cpp
+   // your code here
+```
+No other text outside the code block."
+P03,DCC,client-server,frnfr,105,"TASK DESCRIPTION:
+
+You are tasked with processing a software description and its requirements to generate a class diagram using c++ architecture as code. The class diagram should respect the requested software architecture, define all necessary classes, and accurately represent associations between them.
+
+----------------------------------------------------------------------------------
+
+DESCRIPTION AND FUNCTIONAL / NON FUNCTIONAL REQUIREMENTS:
+
+The Dummy Coordination Conversion (DCC) Application is a software system that manages coordinate groups in both Cartesian and polar formats. The system allows users to convert, store, retrieve, modify, and delete coordinate groups.
+
+Functional Requirements:
+
+Coordinate Group Creation:
+
+Users can create a coordinate group consisting of both Cartesian and polar coordinates.
+Input one type of coordinate (either Cartesian or polar), and the software should handle the conversion to the other type.
+A coordinate group consists of:
+Cartesian: (x, y)
+Polar: (r, θ)
+Coordinate Group Storing:
+
+Store coordinate groups in a MySQL database with the following attributes:
+Unique auto-generated identifier (integer).
+User-defined string label for identification.
+Automatically assigned timestamp.
+Coordinate Group Retrieval:
+
+Retrieve coordinate groups either by:
+Label: Search using a user-defined string label.
+View all: Retrieve and display all saved coordinate groups.
+Coordinate Group Modification:
+
+Select and modify details of a coordinate group (Cartesian or polar values, label) and save the updated version.
+Coordinate Group Deletion:
+
+Delete a coordinate group from the database.
+
+Non-Functional Requirements: 
+
+Frontend: Developed using Java with the Swing framework for user interaction.
+Database: MySQL for persistent storage of coordinate groups.
+Communication: Direct method calls between layers.
+
+------------------------------------------------------------------------------------
+
+
+DEMANDED ARCHITECTURE:
+
+The demanded Architecture is: Client Server
+
+
+---------------------------------------------------------------------------
+
+
+FINAL INSTRUCTIONS:
+Generate a class diagram using c++ architecture as code that defines all 
+necessary classes and associations based on the described architecture, 
+requirements, and functionality. Ensure that:
+
+The diagram reflects the separation of concerns based on the requested 
+architecture. Each class is properly defined with attributes and methods.
+
+Use EXACTLY 2 namespaces to organize the classes, strictly aligned with 
+the Client-Server architecture:
+- namespace Client   → all classes belonging to the client side
+- namespace Server   → all classes belonging to the server side
+
+No additional namespaces are allowed. Every class must belong to exactly 
+one of these two namespaces.
+
+
+The c++ code produced follows all the guidelines for one proper c++ header 
+file (no method bodies, no implementation, forward declarations only for 
+cross-namespace dependencies). All the code should be included in one file. 
+Every class should be produced.
+
+STRICT NAMING RULES:
+- Every class name must be UNIQUE across ALL namespaces.
+- Do NOT use the same class name in different namespaces, 
+  even if they serve similar purposes.
+- Prefix class names with their namespace role if needed 
+  to ensure uniqueness:
+  e.g. ClientCoordinateConverter, ServerCoordinateConverter
+
+Return exactly ONE fenced code block:
+```cpp
+   // your code here
+```
+No other text outside the code block."
+P04,DCC,client-server,srs,105,"TASK DESCRIPTION:
+
+You are tasked with processing a software description and its requirements to generate a class diagram using c++ architecture as code. The class diagram should respect the requested software architecture, define all necessary classes, and accurately represent associations between them.
+
+----------------------------------------------------------------------------------
+
+SRS DOCUMENT:
+
+The requirements for the software we want you to design are in the SRS (Software Requirements Specification) here: 
+
+Software Requirements Specification (SRS)
+Dummy Coordinate Converter Application
+1. Introduction
+1.1 Introduction: Purpose of the Software
+The Dummy Coordination Conversion (DCC) Application is an application that manages coordinate groups in Cartesian and Polar formats. The app allows users to input, convert, store, retrieve, modify, and delete coordinate groups.
+
+1.2 Interfaces
+1.2.1 User Interfaces
+The user interacts with the application via a graphical user interface (GUI) developed using Java and the Swing framework. This interface includes all the necessary buttons and controls to implement the use cases outlined below.
+
+2. References - Glossary
+Cartesian Coordinates: A type of coordinate representation that specifies a point's location using two values: 𝑥 (horizontal position) and 𝑦 (vertical position). Example: (x, y).
+
+Polar Coordinates: A type of coordinate representation that specifies a point's location using a radius (𝑟) and an angle (𝜃), measured from the origin. Example: (𝑟, 𝜃).
+
+Coordinate Group: A collection of coordinates that includes both Cartesian and Polar representations.
+
+3. Software Requirements Specifications
+3.1 Use Cases
+The user should be able to perform the following actions: create a coordinate group, modify a coordinate group, delete a coordinate group, view all coordinate groups, and view a specific coordinate group selected by its label. These use cases are illustrated in the use case diagram provided below. Additionally, each use case is elaborated in detail in the subsequent sections.
+
+Use Case Diagram
+@startuml
+left to right direction
+actor ""User"" as user
+rectangle DCC {
+  usecase ""Create Coordinate Group"" as Create
+  usecase ""Modify Coordinate Group"" as Modify
+  usecase ""View All Coordinate Groups"" as ViewAll
+  usecase ""View Coordinate Group by Label"" as ViewOne
+  usecase ""Delete Coordinate Group"" as Delete
+}
+user --> Create
+user --> Modify
+user --> ViewAll
+user --> ViewOne
+user --> Delete
+@enduml
+3.1.1 Use Case 1: (Create Coordinate Group)
+3.1.1.1 Preconditions for Execution
+The sole prerequisite for executing this use case is that the application must be running.
+
+3.1.1.2 Execution Environment
+The execution environment for this use case is the graphical user interface (GUI). This interface provides all the required buttons and controls to facilitate user interactions.
+
+3.1.1.3 Input Data
+The input data consists of the source coordinate type (either Cartesian or Polar) and the corresponding values: (x) and (y) for Cartesian coordinates, or (r) and (\theta) for Polar coordinates. Also, a unique label to identify the coordinate group.
+
+3.1.1.4 Sequence of Actions - Desired Behavior
+The flow of the program in this use case is described by the following actions: Step 1: Choose source coordinate type from drop down menu (either Cartesian or Polar). Step 2: Fill in the values of the coordinates in the corresponding fields. Step 3: Assign a label to the coordinate group by filling the corresponding field. Step 4: Press the ""Add"" button.
+
+Activity Diagram (Create Coordinate Group)
+@startuml
+start
+:Choose type of coordinates (either Cartesian or Polar) from drop down menu;
+:Type in the coordinates in the corresponding fields;
+:Assign a label to the coordinate group;
+:Click on the ""Add"" button;
+if (Are coordinate values and label assigned to the coordinate group) is (yes) then
+:System converts the coordinates to the alternate format; 
+:Coordinate group is inserted into the database;
+else  (no)
+:Corresponding error message is displayed;
+endif
+stop
+@enduml
+3.1.1.5 Output Data
+The newly created coordinate group is stored in the system's database; this includes the source coordinates and the coordinates converted to the alternate format, as well as the label.
+
+3.1.2 Use Case 2: (Modify Coordinate Group)
+3.1.2.1 Preconditions for Execution
+a) an active connection to the database
+b) the existence of the coordinate group that is intended to be modified.
+
+3.1.2.2 Execution Environment
+The execution environment for this use case is the graphical user interface (GUI). This interface provides all the required buttons and controls to facilitate user interactions.
+
+3.1.2.3 Input Data
+The input data consists of a selected coordinate group, the new label, the source coordinate type (either Cartesian or Polar) and the new corresponding values: (x) and (y) for Cartesian coordinates, or (r) and (\theta) for Polar coordinates.
+
+3.1.2.4 Sequence of Actions - Desired Behavior
+The flow of the program in this use case is described by the following actions: Step 1: Choose coordinate group from a list. Step 2: Fill in the new values of the coordinates in the corresponding fields. Step 3: Assign the new label in the corresponding field. Step 4: Press the ""Update"" button in the User Interface.
+
+Activity Diagram (Modify Coordinate Group)
+@startuml
+start
+:Choose coordinates group from list;
+:Type in the new coordinates in the corresponding fields;
+:Assign a new label to the coordinate group;
+:Click on the ""Update"" button;
+if (Are coordinate values and label assigned to the coordinate group) is (yes) then
+:System converts the coordinates to the alternate format; 
+:Coordinate group is updated in the database;
+else  (no)
+:Corresponding error message is displayed;
+endif
+stop
+@enduml
+3.1.2.5 Output Data
+The modified coordinate group is stored in the system's database; this includes the source coordinates and the coordinates converted to the alternate format, as well as the label.
+
+3.1.3 Use Case 3: (View All Coordinate Groups)
+3.1.3.1 Preconditions for Execution
+a) an active connection to the database
+
+3.1.3.2 Execution Environment
+The execution environment for this use case is the graphical user interface (GUI). This interface provides all the required buttons and controls to facilitate user interactions.
+
+3.1.3.3 Input Data
+The is no input data.
+
+3.1.3.4 Sequence of Actions - Desired Behavior
+The flow of the program in this use case is described by the following actions:
+Step 1: Press the ""View All"" button in the User Interface.
+Step 2: Retrieve all stored coordinate groups from the database.
+Step 3: View the list of coordinates.
+
+Activity Diagram (View All Coordinate Groups)
+@startuml
+start
+:Click on the ""View All"" button;
+if (Are there any coordinate groups in the database) is (yes) then
+:Coordinate group list is displayed;
+else  (no)
+:Empty list is displayed;
+endif
+stop
+@enduml
+3.1.3.5 Output Data
+The output data is the list of the coordinate groups in the database.
+
+3.1.4 Use Case 4: (View Coordinate Groups by Label)
+3.1.4.1 Preconditions for Execution
+a) an active connection to the database
+
+3.1.4.2 Execution Environment
+The execution environment for this use case is the graphical user interface (GUI). This interface provides all the required buttons and controls to facilitate user interactions.
+
+3.1.4.3 Input Data
+The input data consists of label to be used as filter for selecting coordinate groups from the database.
+
+3.1.4.4 Sequence of Actions - Desired Behavior
+The flow of the program in this use case is described by the following actions
+Step 1: Type in the label in the corresponding field in the User Interface.
+Step 2: Press the ""Find by Label"" button.
+Step 2: Retrieve the coordinate groups from the database that satisfy the search criteria.
+Step 3: View the retrieved groups of coordinates in a list.
+
+Activity Diagram (View Coordinate Groups by Label)
+@startuml
+start
+:Type in the label of the coordinate group you want to see;
+:Click on the ""View By Label"" button;
+if (Are there any coordinate groups in the database with this label) is (yes) then
+:Coordinate group list is displayed;
+else  (no)
+:Empty list is displayed;
+endif
+stop
+@enduml
+3.1.4.5 Output Data
+The output data is the list of the coordinate groups in the database that satisfy the selection filter.
+
+3.1.5 Use Case 5: (Delete Coordinate Groups)
+3.1.5.1 Preconditions for Execution
+a) an active connection to the database
+b) there is at least one coordinates group in the database
+
+3.1.5.2 Execution Environment
+The execution environment for this use case is the graphical user interface (GUI). This interface provides all the required buttons and controls to facilitate user interactions.
+
+3.1.5.3 Input Data
+The input data consists of the coordinate group that is selected from the list.
+
+3.1.5.4 Sequence of Actions - Desired Behavior
+The flow of the program in this use case is described by the following actions Step 1: Select a coordinate group from the coordinate group list. Step 2: Press the ""Delete"" button.
+
+Activity Diagram (Delete Coordinate Group)
+@startuml
+start
+:Select a coordinate group from the coordinate group list;
+:Press the ""Delete"" button;
+stop
+@enduml
+3.1.5.5 Output Data
+The selected coordinate group is deleted from the system's database.
+
+3.2 Data Requirements
+3.2.1 Data Organization Organization Requirements
+The database must be designed to store the following attributes for each coordinate group:
+
+Auto-generated unique primary key (integer)
+Timestamp (automatically assigned the date and time of group creation)
+Unique user-defined label for identification
+Coordinates in Polar format (r, θ)
+Coordinates in Cartesian format (x,y)
+The following conceptual Entity Relationship Diagram describes the high-level design of the database.
+
+@startchen
+entity CoordinateGroup {
+  ID
+  Timestamp
+  Label
+  Polar Coordinates
+  Cartesian Coordinates
+}
+@endchen
+3.2.2 Data Access Requirements
+The system must be designed to store all data in a MySQL database. The application will connect to the database using a TCP/IP connection.
+
+----------------------------------------------------------------------------------
+
+DEMANDED ARCHITECTURE:
+
+The demanded Architecture is: Client Server
+
+
+---------------------------------------------------------------------------
+
+
+FINAL INSTRUCTIONS:
+Generate a class diagram using c++ architecture as code that defines all 
+necessary classes and associations based on the described architecture, 
+requirements, and functionality. Ensure that:
+
+The diagram reflects the separation of concerns based on the requested 
+architecture. Each class is properly defined with attributes and methods.
+
+Use EXACTLY 2 namespaces to organize the classes, strictly aligned with 
+the Client-Server architecture:
+- namespace Client   → all classes belonging to the client side
+- namespace Server   → all classes belonging to the server side
+
+No additional namespaces are allowed. Every class must belong to exactly 
+one of these two namespaces.
+
+
+The c++ code produced follows all the guidelines for one proper c++ header 
+file (no method bodies, no implementation, forward declarations only for 
+cross-namespace dependencies). All the code should be included in one file. 
+Every class should be produced.
+
+STRICT NAMING RULES:
+- Every class name must be UNIQUE across ALL namespaces.
+- Do NOT use the same class name in different namespaces, 
+  even if they serve similar purposes.
+- Prefix class names with their namespace role if needed 
+  to ensure uniqueness:
+  e.g. ClientCoordinateConverter, ServerCoordinateConverter
+
+Return exactly ONE fenced code block:
+```cpp
+   // your code here
+```
+No other text outside the code block."
+P05,DCC,mvc,frnfr,105,"TASK DESCRIPTION:
+
+You are tasked with processing a software description and its requirements to generate a class diagram using c++ architecture as code. The class diagram should respect the requested software architecture, define all necessary classes, and accurately represent associations between them.
+
+----------------------------------------------------------------------------------
+
+DESCRIPTION AND FUNCTIONAL / NON FUNCTIONAL REQUIREMENTS:
+
+The Dummy Coordination Conversion (DCC) Application is a software system that manages coordinate groups in both Cartesian and polar formats. The system allows users to convert, store, retrieve, modify, and delete coordinate groups.
+
+Functional Requirements:
+
+Coordinate Group Creation:
+
+Users can create a coordinate group consisting of both Cartesian and polar coordinates.
+Input one type of coordinate (either Cartesian or polar), and the software should handle the conversion to the other type.
+A coordinate group consists of:
+Cartesian: (x, y)
+Polar: (r, θ)
+Coordinate Group Storing:
+
+Store coordinate groups in a MySQL database with the following attributes:
+Unique auto-generated identifier (integer).
+User-defined string label for identification.
+Automatically assigned timestamp.
+Coordinate Group Retrieval:
+
+Retrieve coordinate groups either by:
+Label: Search using a user-defined string label.
+View all: Retrieve and display all saved coordinate groups.
+Coordinate Group Modification:
+
+Select and modify details of a coordinate group (Cartesian or polar values, label) and save the updated version.
+Coordinate Group Deletion:
+
+Delete a coordinate group from the database.
+
+Non-Functional Requirements: 
+
+Frontend: Developed using Java with the Swing framework for user interaction.
+Database: MySQL for persistent storage of coordinate groups.
+Communication: Direct method calls between layers.
+
+------------------------------------------------------------------------------------
+
+
+DEMANDED ARCHITECTURE:
+
+The demanded Architecture is: MVC
+
+----------------------------------------------------------------------------
+
+FINAL INSTRUCTIONS:
+Generate a class diagram using c++ architecture as code that defines all 
+necessary classes and associations based on the described architecture, 
+requirements, and functionality. Ensure that:
+
+The diagram reflects the separation of concerns based on the requested 
+architecture. Each class is properly defined with attributes and methods.
+
+Use EXACTLY 3 namespaces to organize the classes, strictly aligned with 
+the MVC architecture:
+- namespace Model 
+- namespace View  
+- namespace Controller
+
+No additional namespaces are allowed. Every class must belong to exactly 
+one of these three namespaces.
+
+
+The c++ code produced follows all the guidelines for one proper c++ header 
+file (no method bodies, no implementation, forward declarations only for 
+cross-namespace dependencies). All the code should be included in one file. 
+Every class should be produced.
+
+STRICT NAMING RULES:
+- Every class name must be UNIQUE across ALL namespaces.
+- Do NOT use the same class name in different namespaces, 
+  even if they serve similar purposes.
+- Prefix class names with their namespace role if needed 
+  to ensure uniqueness:
+  e.g. ClientCoordinateConverter, ServerCoordinateConverter
+
+Return exactly ONE fenced code block:
+```cpp
+   // your code here
+```
+No other text outside the code block."
+P06,DCC,mvc,srs,105,"TASK DESCRIPTION:
+
+You are tasked with processing a software description and its requirements to generate a class diagram using c++ architecture as code. The class diagram should respect the requested software architecture, define all necessary classes, and accurately represent associations between them.
+
+----------------------------------------------------------------------------------
+
+SRS DOCUMENT:
+
+The requirements for the software we want you to design are in the SRS (Software Requirements Specification) here: 
+
+Software Requirements Specification (SRS)
+Dummy Coordinate Converter Application
+1. Introduction
+1.1 Introduction: Purpose of the Software
+The Dummy Coordination Conversion (DCC) Application is an application that manages coordinate groups in Cartesian and Polar formats. The app allows users to input, convert, store, retrieve, modify, and delete coordinate groups.
+
+1.2 Interfaces
+1.2.1 User Interfaces
+The user interacts with the application via a graphical user interface (GUI) developed using Java and the Swing framework. This interface includes all the necessary buttons and controls to implement the use cases outlined below.
+
+2. References - Glossary
+Cartesian Coordinates: A type of coordinate representation that specifies a point's location using two values: 𝑥 (horizontal position) and 𝑦 (vertical position). Example: (x, y).
+
+Polar Coordinates: A type of coordinate representation that specifies a point's location using a radius (𝑟) and an angle (𝜃), measured from the origin. Example: (𝑟, 𝜃).
+
+Coordinate Group: A collection of coordinates that includes both Cartesian and Polar representations.
+
+3. Software Requirements Specifications
+3.1 Use Cases
+The user should be able to perform the following actions: create a coordinate group, modify a coordinate group, delete a coordinate group, view all coordinate groups, and view a specific coordinate group selected by its label. These use cases are illustrated in the use case diagram provided below. Additionally, each use case is elaborated in detail in the subsequent sections.
+
+Use Case Diagram
+@startuml
+left to right direction
+actor ""User"" as user
+rectangle DCC {
+  usecase ""Create Coordinate Group"" as Create
+  usecase ""Modify Coordinate Group"" as Modify
+  usecase ""View All Coordinate Groups"" as ViewAll
+  usecase ""View Coordinate Group by Label"" as ViewOne
+  usecase ""Delete Coordinate Group"" as Delete
+}
+user --> Create
+user --> Modify
+user --> ViewAll
+user --> ViewOne
+user --> Delete
+@enduml
+3.1.1 Use Case 1: (Create Coordinate Group)
+3.1.1.1 Preconditions for Execution
+The sole prerequisite for executing this use case is that the application must be running.
+
+3.1.1.2 Execution Environment
+The execution environment for this use case is the graphical user interface (GUI). This interface provides all the required buttons and controls to facilitate user interactions.
+
+3.1.1.3 Input Data
+The input data consists of the source coordinate type (either Cartesian or Polar) and the corresponding values: (x) and (y) for Cartesian coordinates, or (r) and (\theta) for Polar coordinates. Also, a unique label to identify the coordinate group.
+
+3.1.1.4 Sequence of Actions - Desired Behavior
+The flow of the program in this use case is described by the following actions: Step 1: Choose source coordinate type from drop down menu (either Cartesian or Polar). Step 2: Fill in the values of the coordinates in the corresponding fields. Step 3: Assign a label to the coordinate group by filling the corresponding field. Step 4: Press the ""Add"" button.
+
+Activity Diagram (Create Coordinate Group)
+@startuml
+start
+:Choose type of coordinates (either Cartesian or Polar) from drop down menu;
+:Type in the coordinates in the corresponding fields;
+:Assign a label to the coordinate group;
+:Click on the ""Add"" button;
+if (Are coordinate values and label assigned to the coordinate group) is (yes) then
+:System converts the coordinates to the alternate format; 
+:Coordinate group is inserted into the database;
+else  (no)
+:Corresponding error message is displayed;
+endif
+stop
+@enduml
+3.1.1.5 Output Data
+The newly created coordinate group is stored in the system's database; this includes the source coordinates and the coordinates converted to the alternate format, as well as the label.
+
+3.1.2 Use Case 2: (Modify Coordinate Group)
+3.1.2.1 Preconditions for Execution
+a) an active connection to the database
+b) the existence of the coordinate group that is intended to be modified.
+
+3.1.2.2 Execution Environment
+The execution environment for this use case is the graphical user interface (GUI). This interface provides all the required buttons and controls to facilitate user interactions.
+
+3.1.2.3 Input Data
+The input data consists of a selected coordinate group, the new label, the source coordinate type (either Cartesian or Polar) and the new corresponding values: (x) and (y) for Cartesian coordinates, or (r) and (\theta) for Polar coordinates.
+
+3.1.2.4 Sequence of Actions - Desired Behavior
+The flow of the program in this use case is described by the following actions: Step 1: Choose coordinate group from a list. Step 2: Fill in the new values of the coordinates in the corresponding fields. Step 3: Assign the new label in the corresponding field. Step 4: Press the ""Update"" button in the User Interface.
+
+Activity Diagram (Modify Coordinate Group)
+@startuml
+start
+:Choose coordinates group from list;
+:Type in the new coordinates in the corresponding fields;
+:Assign a new label to the coordinate group;
+:Click on the ""Update"" button;
+if (Are coordinate values and label assigned to the coordinate group) is (yes) then
+:System converts the coordinates to the alternate format; 
+:Coordinate group is updated in the database;
+else  (no)
+:Corresponding error message is displayed;
+endif
+stop
+@enduml
+3.1.2.5 Output Data
+The modified coordinate group is stored in the system's database; this includes the source coordinates and the coordinates converted to the alternate format, as well as the label.
+
+3.1.3 Use Case 3: (View All Coordinate Groups)
+3.1.3.1 Preconditions for Execution
+a) an active connection to the database
+
+3.1.3.2 Execution Environment
+The execution environment for this use case is the graphical user interface (GUI). This interface provides all the required buttons and controls to facilitate user interactions.
+
+3.1.3.3 Input Data
+The is no input data.
+
+3.1.3.4 Sequence of Actions - Desired Behavior
+The flow of the program in this use case is described by the following actions:
+Step 1: Press the ""View All"" button in the User Interface.
+Step 2: Retrieve all stored coordinate groups from the database.
+Step 3: View the list of coordinates.
+
+Activity Diagram (View All Coordinate Groups)
+@startuml
+start
+:Click on the ""View All"" button;
+if (Are there any coordinate groups in the database) is (yes) then
+:Coordinate group list is displayed;
+else  (no)
+:Empty list is displayed;
+endif
+stop
+@enduml
+3.1.3.5 Output Data
+The output data is the list of the coordinate groups in the database.
+
+3.1.4 Use Case 4: (View Coordinate Groups by Label)
+3.1.4.1 Preconditions for Execution
+a) an active connection to the database
+
+3.1.4.2 Execution Environment
+The execution environment for this use case is the graphical user interface (GUI). This interface provides all the required buttons and controls to facilitate user interactions.
+
+3.1.4.3 Input Data
+The input data consists of label to be used as filter for selecting coordinate groups from the database.
+
+3.1.4.4 Sequence of Actions - Desired Behavior
+The flow of the program in this use case is described by the following actions
+Step 1: Type in the label in the corresponding field in the User Interface.
+Step 2: Press the ""Find by Label"" button.
+Step 2: Retrieve the coordinate groups from the database that satisfy the search criteria.
+Step 3: View the retrieved groups of coordinates in a list.
+
+Activity Diagram (View Coordinate Groups by Label)
+@startuml
+start
+:Type in the label of the coordinate group you want to see;
+:Click on the ""View By Label"" button;
+if (Are there any coordinate groups in the database with this label) is (yes) then
+:Coordinate group list is displayed;
+else  (no)
+:Empty list is displayed;
+endif
+stop
+@enduml
+3.1.4.5 Output Data
+The output data is the list of the coordinate groups in the database that satisfy the selection filter.
+
+3.1.5 Use Case 5: (Delete Coordinate Groups)
+3.1.5.1 Preconditions for Execution
+a) an active connection to the database
+b) there is at least one coordinates group in the database
+
+3.1.5.2 Execution Environment
+The execution environment for this use case is the graphical user interface (GUI). This interface provides all the required buttons and controls to facilitate user interactions.
+
+3.1.5.3 Input Data
+The input data consists of the coordinate group that is selected from the list.
+
+3.1.5.4 Sequence of Actions - Desired Behavior
+The flow of the program in this use case is described by the following actions Step 1: Select a coordinate group from the coordinate group list. Step 2: Press the ""Delete"" button.
+
+Activity Diagram (Delete Coordinate Group)
+@startuml
+start
+:Select a coordinate group from the coordinate group list;
+:Press the ""Delete"" button;
+stop
+@enduml
+3.1.5.5 Output Data
+The selected coordinate group is deleted from the system's database.
+
+3.2 Data Requirements
+3.2.1 Data Organization Organization Requirements
+The database must be designed to store the following attributes for each coordinate group:
+
+Auto-generated unique primary key (integer)
+Timestamp (automatically assigned the date and time of group creation)
+Unique user-defined label for identification
+Coordinates in Polar format (r, θ)
+Coordinates in Cartesian format (x,y)
+The following conceptual Entity Relationship Diagram describes the high-level design of the database.
+
+@startchen
+entity CoordinateGroup {
+  ID
+  Timestamp
+  Label
+  Polar Coordinates
+  Cartesian Coordinates
+}
+@endchen
+3.2.2 Data Access Requirements
+The system must be designed to store all data in a MySQL database. The application will connect to the database using a TCP/IP connection.
+
+----------------------------------------------------------------------------------
+
+DEMANDED ARCHITECTURE:
+
+The demanded Architecture is: MVC
+
+----------------------------------------------------------------------------
+
+FINAL INSTRUCTIONS:
+Generate a class diagram using c++ architecture as code that defines all 
+necessary classes and associations based on the described architecture, 
+requirements, and functionality. Ensure that:
+
+The diagram reflects the separation of concerns based on the requested 
+architecture. Each class is properly defined with attributes and methods.
+
+Use EXACTLY 3 namespaces to organize the classes, strictly aligned with 
+the MVC architecture:
+- namespace Model 
+- namespace View  
+- namespace Controller
+
+No additional namespaces are allowed. Every class must belong to exactly 
+one of these three namespaces.
+
+
+The c++ code produced follows all the guidelines for one proper c++ header 
+file (no method bodies, no implementation, forward declarations only for 
+cross-namespace dependencies). All the code should be included in one file. 
+Every class should be produced.
+
+STRICT NAMING RULES:
+- Every class name must be UNIQUE across ALL namespaces.
+- Do NOT use the same class name in different namespaces, 
+  even if they serve similar purposes.
+- Prefix class names with their namespace role if needed 
+  to ensure uniqueness:
+  e.g. ClientCoordinateConverter, ServerCoordinateConverter
+
+Return exactly ONE fenced code block:
+```cpp
+   // your code here
+```
+No other text outside the code block."
+P07,DCC,microservices,frnfr,105,"TASK DESCRIPTION:
+
+You are tasked with processing a software description and its requirements to generate a class diagram using c++ architecture as code. The class diagram should respect the requested software architecture, define all necessary classes, and accurately represent associations between them.
+
+----------------------------------------------------------------------------------
+
+DESCRIPTION AND FUNCTIONAL / NON FUNCTIONAL REQUIREMENTS:
+
+The Dummy Coordination Conversion (DCC) Application is a software system that manages coordinate groups in both Cartesian and polar formats. The system allows users to convert, store, retrieve, modify, and delete coordinate groups.
+
+Functional Requirements:
+
+Coordinate Group Creation:
+
+Users can create a coordinate group consisting of both Cartesian and polar coordinates.
+Input one type of coordinate (either Cartesian or polar), and the software should handle the conversion to the other type.
+A coordinate group consists of:
+Cartesian: (x, y)
+Polar: (r, θ)
+Coordinate Group Storing:
+
+Store coordinate groups in a MySQL database with the following attributes:
+Unique auto-generated identifier (integer).
+User-defined string label for identification.
+Automatically assigned timestamp.
+Coordinate Group Retrieval:
+
+Retrieve coordinate groups either by:
+Label: Search using a user-defined string label.
+View all: Retrieve and display all saved coordinate groups.
+Coordinate Group Modification:
+
+Select and modify details of a coordinate group (Cartesian or polar values, label) and save the updated version.
+Coordinate Group Deletion:
+
+Delete a coordinate group from the database.
+
+Non-Functional Requirements: 
+
+Frontend: Developed using Java with the Swing framework for user interaction.
+Database: MySQL for persistent storage of coordinate groups.
+Communication: Direct method calls between layers.
+
+------------------------------------------------------------------------------------
+
+
+DEMANDED ARCHITECTURE:
+
+The demanded Architecture is: Microservices
+
+----------------------------------------------------------------------------
+
+FINAL INSTRUCTIONS:
+Generate a class diagram using c++ architecture as code that defines all 
+necessary classes and associations based on the described architecture, 
+requirements, and functionality. Ensure that:
+
+The diagram reflects the separation of concerns based on the requested 
+architecture. Each class is properly defined with attributes and methods.
+
+Use as many namespaces as the number of microservices that the architecture has.
+
+No additional namespaces are allowed. Every class must belong to exactly 
+one of these namespaces.
+
+
+
+The c++ code produced follows all the guidelines for one proper c++ header 
+file (no method bodies, no implementation, forward declarations only for 
+cross-namespace dependencies). All the code should be included in one file. 
+Every class should be produced.
+
+STRICT NAMING RULES:
+- Every class name must be UNIQUE across ALL namespaces.
+- Do NOT use the same class name in different namespaces, 
+  even if they serve similar purposes.
+- Prefix class names with their namespace role if needed 
+  to ensure uniqueness:
+  e.g. ClientCoordinateConverter, ServerCoordinateConverter
+
+Return exactly ONE fenced code block:
+```cpp
+   // your code here
+```
+No other text outside the code block."
+P08,DCC,microservices,srs,105,"TASK DESCRIPTION:
+
+You are tasked with processing a software description and its requirements to generate a class diagram using c++ architecture as code. The class diagram should respect the requested software architecture, define all necessary classes, and accurately represent associations between them.
+
+----------------------------------------------------------------------------------
+
+SRS DOCUMENT:
+
+The requirements for the software we want you to design are in the SRS (Software Requirements Specification) here: 
+
+Software Requirements Specification (SRS)
+Dummy Coordinate Converter Application
+1. Introduction
+1.1 Introduction: Purpose of the Software
+The Dummy Coordination Conversion (DCC) Application is an application that manages coordinate groups in Cartesian and Polar formats. The app allows users to input, convert, store, retrieve, modify, and delete coordinate groups.
+
+1.2 Interfaces
+1.2.1 User Interfaces
+The user interacts with the application via a graphical user interface (GUI) developed using Java and the Swing framework. This interface includes all the necessary buttons and controls to implement the use cases outlined below.
+
+2. References - Glossary
+Cartesian Coordinates: A type of coordinate representation that specifies a point's location using two values: 𝑥 (horizontal position) and 𝑦 (vertical position). Example: (x, y).
+
+Polar Coordinates: A type of coordinate representation that specifies a point's location using a radius (𝑟) and an angle (𝜃), measured from the origin. Example: (𝑟, 𝜃).
+
+Coordinate Group: A collection of coordinates that includes both Cartesian and Polar representations.
+
+3. Software Requirements Specifications
+3.1 Use Cases
+The user should be able to perform the following actions: create a coordinate group, modify a coordinate group, delete a coordinate group, view all coordinate groups, and view a specific coordinate group selected by its label. These use cases are illustrated in the use case diagram provided below. Additionally, each use case is elaborated in detail in the subsequent sections.
+
+Use Case Diagram
+@startuml
+left to right direction
+actor ""User"" as user
+rectangle DCC {
+  usecase ""Create Coordinate Group"" as Create
+  usecase ""Modify Coordinate Group"" as Modify
+  usecase ""View All Coordinate Groups"" as ViewAll
+  usecase ""View Coordinate Group by Label"" as ViewOne
+  usecase ""Delete Coordinate Group"" as Delete
+}
+user --> Create
+user --> Modify
+user --> ViewAll
+user --> ViewOne
+user --> Delete
+@enduml
+3.1.1 Use Case 1: (Create Coordinate Group)
+3.1.1.1 Preconditions for Execution
+The sole prerequisite for executing this use case is that the application must be running.
+
+3.1.1.2 Execution Environment
+The execution environment for this use case is the graphical user interface (GUI). This interface provides all the required buttons and controls to facilitate user interactions.
+
+3.1.1.3 Input Data
+The input data consists of the source coordinate type (either Cartesian or Polar) and the corresponding values: (x) and (y) for Cartesian coordinates, or (r) and (\theta) for Polar coordinates. Also, a unique label to identify the coordinate group.
+
+3.1.1.4 Sequence of Actions - Desired Behavior
+The flow of the program in this use case is described by the following actions: Step 1: Choose source coordinate type from drop down menu (either Cartesian or Polar). Step 2: Fill in the values of the coordinates in the corresponding fields. Step 3: Assign a label to the coordinate group by filling the corresponding field. Step 4: Press the ""Add"" button.
+
+Activity Diagram (Create Coordinate Group)
+@startuml
+start
+:Choose type of coordinates (either Cartesian or Polar) from drop down menu;
+:Type in the coordinates in the corresponding fields;
+:Assign a label to the coordinate group;
+:Click on the ""Add"" button;
+if (Are coordinate values and label assigned to the coordinate group) is (yes) then
+:System converts the coordinates to the alternate format; 
+:Coordinate group is inserted into the database;
+else  (no)
+:Corresponding error message is displayed;
+endif
+stop
+@enduml
+3.1.1.5 Output Data
+The newly created coordinate group is stored in the system's database; this includes the source coordinates and the coordinates converted to the alternate format, as well as the label.
+
+3.1.2 Use Case 2: (Modify Coordinate Group)
+3.1.2.1 Preconditions for Execution
+a) an active connection to the database
+b) the existence of the coordinate group that is intended to be modified.
+
+3.1.2.2 Execution Environment
+The execution environment for this use case is the graphical user interface (GUI). This interface provides all the required buttons and controls to facilitate user interactions.
+
+3.1.2.3 Input Data
+The input data consists of a selected coordinate group, the new label, the source coordinate type (either Cartesian or Polar) and the new corresponding values: (x) and (y) for Cartesian coordinates, or (r) and (\theta) for Polar coordinates.
+
+3.1.2.4 Sequence of Actions - Desired Behavior
+The flow of the program in this use case is described by the following actions: Step 1: Choose coordinate group from a list. Step 2: Fill in the new values of the coordinates in the corresponding fields. Step 3: Assign the new label in the corresponding field. Step 4: Press the ""Update"" button in the User Interface.
+
+Activity Diagram (Modify Coordinate Group)
+@startuml
+start
+:Choose coordinates group from list;
+:Type in the new coordinates in the corresponding fields;
+:Assign a new label to the coordinate group;
+:Click on the ""Update"" button;
+if (Are coordinate values and label assigned to the coordinate group) is (yes) then
+:System converts the coordinates to the alternate format; 
+:Coordinate group is updated in the database;
+else  (no)
+:Corresponding error message is displayed;
+endif
+stop
+@enduml
+3.1.2.5 Output Data
+The modified coordinate group is stored in the system's database; this includes the source coordinates and the coordinates converted to the alternate format, as well as the label.
+
+3.1.3 Use Case 3: (View All Coordinate Groups)
+3.1.3.1 Preconditions for Execution
+a) an active connection to the database
+
+3.1.3.2 Execution Environment
+The execution environment for this use case is the graphical user interface (GUI). This interface provides all the required buttons and controls to facilitate user interactions.
+
+3.1.3.3 Input Data
+The is no input data.
+
+3.1.3.4 Sequence of Actions - Desired Behavior
+The flow of the program in this use case is described by the following actions:
+Step 1: Press the ""View All"" button in the User Interface.
+Step 2: Retrieve all stored coordinate groups from the database.
+Step 3: View the list of coordinates.
+
+Activity Diagram (View All Coordinate Groups)
+@startuml
+start
+:Click on the ""View All"" button;
+if (Are there any coordinate groups in the database) is (yes) then
+:Coordinate group list is displayed;
+else  (no)
+:Empty list is displayed;
+endif
+stop
+@enduml
+3.1.3.5 Output Data
+The output data is the list of the coordinate groups in the database.
+
+3.1.4 Use Case 4: (View Coordinate Groups by Label)
+3.1.4.1 Preconditions for Execution
+a) an active connection to the database
+
+3.1.4.2 Execution Environment
+The execution environment for this use case is the graphical user interface (GUI). This interface provides all the required buttons and controls to facilitate user interactions.
+
+3.1.4.3 Input Data
+The input data consists of label to be used as filter for selecting coordinate groups from the database.
+
+3.1.4.4 Sequence of Actions - Desired Behavior
+The flow of the program in this use case is described by the following actions
+Step 1: Type in the label in the corresponding field in the User Interface.
+Step 2: Press the ""Find by Label"" button.
+Step 2: Retrieve the coordinate groups from the database that satisfy the search criteria.
+Step 3: View the retrieved groups of coordinates in a list.
+
+Activity Diagram (View Coordinate Groups by Label)
+@startuml
+start
+:Type in the label of the coordinate group you want to see;
+:Click on the ""View By Label"" button;
+if (Are there any coordinate groups in the database with this label) is (yes) then
+:Coordinate group list is displayed;
+else  (no)
+:Empty list is displayed;
+endif
+stop
+@enduml
+3.1.4.5 Output Data
+The output data is the list of the coordinate groups in the database that satisfy the selection filter.
+
+3.1.5 Use Case 5: (Delete Coordinate Groups)
+3.1.5.1 Preconditions for Execution
+a) an active connection to the database
+b) there is at least one coordinates group in the database
+
+3.1.5.2 Execution Environment
+The execution environment for this use case is the graphical user interface (GUI). This interface provides all the required buttons and controls to facilitate user interactions.
+
+3.1.5.3 Input Data
+The input data consists of the coordinate group that is selected from the list.
+
+3.1.5.4 Sequence of Actions - Desired Behavior
+The flow of the program in this use case is described by the following actions Step 1: Select a coordinate group from the coordinate group list. Step 2: Press the ""Delete"" button.
+
+Activity Diagram (Delete Coordinate Group)
+@startuml
+start
+:Select a coordinate group from the coordinate group list;
+:Press the ""Delete"" button;
+stop
+@enduml
+3.1.5.5 Output Data
+The selected coordinate group is deleted from the system's database.
+
+3.2 Data Requirements
+3.2.1 Data Organization Organization Requirements
+The database must be designed to store the following attributes for each coordinate group:
+
+Auto-generated unique primary key (integer)
+Timestamp (automatically assigned the date and time of group creation)
+Unique user-defined label for identification
+Coordinates in Polar format (r, θ)
+Coordinates in Cartesian format (x,y)
+The following conceptual Entity Relationship Diagram describes the high-level design of the database.
+
+@startchen
+entity CoordinateGroup {
+  ID
+  Timestamp
+  Label
+  Polar Coordinates
+  Cartesian Coordinates
+}
+@endchen
+3.2.2 Data Access Requirements
+The system must be designed to store all data in a MySQL database. The application will connect to the database using a TCP/IP connection.
+
+----------------------------------------------------------------------------------
+
+DEMANDED ARCHITECTURE:
+
+The demanded Architecture is: Microservices
+
+----------------------------------------------------------------------------
+
+FINAL INSTRUCTIONS:
+Generate a class diagram using c++ architecture as code that defines all 
+necessary classes and associations based on the described architecture, 
+requirements, and functionality. Ensure that:
+
+The diagram reflects the separation of concerns based on the requested 
+architecture. Each class is properly defined with attributes and methods.
+
+Use as many namespaces as the number of microservices that the architecture has.
+
+No additional namespaces are allowed. Every class must belong to exactly 
+one of these namespaces.
+
+
+
+The c++ code produced follows all the guidelines for one proper c++ header 
+file (no method bodies, no implementation, forward declarations only for 
+cross-namespace dependencies). All the code should be included in one file. 
+Every class should be produced.
+
+STRICT NAMING RULES:
+- Every class name must be UNIQUE across ALL namespaces.
+- Do NOT use the same class name in different namespaces, 
+  even if they serve similar purposes.
+- Prefix class names with their namespace role if needed 
+  to ensure uniqueness:
+  e.g. ClientCoordinateConverter, ServerCoordinateConverter
+
+Return exactly ONE fenced code block:
+```cpp
+   // your code here
+```
+No other text outside the code block."
+P09,MYCHARTS,3tier,frnfr,105,"TASK DESCRIPTION:
+
+You are tasked with processing a software description and its requirements to generate a class diagram using c++ architecture as code. The class diagram should respect the requested software architecture, define all necessary classes, and accurately represent associations between them.
+
+----------------------------------------------------------------------------------
+
+DESCRIPTION AND FUNCTIONAL / NON FUNCTIONAL REQUIREMENTS:
+
+Functional Requirements:
+
+Authenticate users via Google accounts.
+Allow download of CSV templates for 3 supported chart types (Basic line, Line with annotations, Basic column).
+Upload CSV file with the user data for chart generation.
+Validate uploaded CSV files against the template structure, data types, and mandatory data existence.
+Generate charts with data from the CSV file uploaded by the user, using Highcharts.
+Save charts to the server in PDF, PNG, SVG, and HTML formats.
+Display a dashboard with the history of user-generated charts, including chart previews.
+Download selected chart type.
+Charge quotas for chart creation.
+Allow users to delete or download charts.
+Sell quotas and receive payment by a payment gateway
+Maintain user profiles containing the following data: Name (from Google account), profile picture (from Google account), email (from Google account), remaining quota, account creation timestamp, last login timestamp.
+Display user's profile info, including remaining quotas.
+
+
+
+
+Non-Functional Requirements:
+
+Performance
+
+Chart generation completes within 3 seconds.
+Usability
+Intuitive UI with guided workflows (e.g., tooltips, validation hints) to assist non-technical users.
+Security
+SSL encryption: Data transmitted ove the internet is encrypted using SSL.
+Availability
+The service should be available 90% of the time on a daily basis.
+The system should prioritize Availability over Consistency during network partitioning.
+While in network partitioning, although temporary data inconsistencies may occur, as many as possible services should remain fully operational. Scalability
+Support 1,000 concurrent users.
+
+------------------------------------------------------------------------------------
+
+DEMANDED ARCHITECTURE:
+
+The demanded Architecture is: 3-tier
+
+----------------------------------------------------------------------------
+
+FINAL INSTRUCTIONS:
+Generate a class diagram using c++ architecture as code that defines all 
+necessary classes and associations based on the described architecture, 
+requirements, and functionality. Ensure that:
+
+The diagram reflects the separation of concerns based on the requested 
+architecture. Each class is properly defined with attributes and methods.
+
+Use EXACTLY 3 namespaces to organize the classes, strictly aligned with 
+the 3-tier architecture:
+- namespace Data
+- namespace Business
+- namespace Presentation
+
+No additional namespaces are allowed. Every class must belong to exactly 
+one of these three namespaces.
+
+
+
+The c++ code produced follows all the guidelines for one proper c++ header 
+file (no method bodies, no implementation, forward declarations only for 
+cross-namespace dependencies). All the code should be included in one file. 
+Every class should be produced.
+
+STRICT NAMING RULES:
+- Every class name must be UNIQUE across ALL namespaces.
+- Do NOT use the same class name in different namespaces, 
+  even if they serve similar purposes.
+- Prefix class names with their namespace role if needed 
+  to ensure uniqueness:
+  e.g. ClientCoordinateConverter, ServerCoordinateConverter
+
+Return exactly ONE fenced code block:
+```cpp
+   // your code here
+```
+No other text outside the code block."
+P10,MYCHARTS,3tier,srs,105,"TASK DESCRIPTION:
+
+You are tasked with processing a software description and its requirements to generate a class diagram using c++ architecture as code. The class diagram should respect the requested software architecture, define all necessary classes, and accurately represent associations between them.
+
+----------------------------------------------------------------------------------
+
+SRS DOCUMENT:
+
+The requirements for the software we want you to design are in the SRS (Software Requirements Specification) here: 
+
+Software Requirements Specification (SRS)
+MyCharts Application
+1. Introduction
+1.1 Purpose
+The MyCharts Application is a web-based service designed to enable users with minimal technical expertise to generate, manage, and download charts in various formats. It simplifies chart creation by providing templates for source data, supporting data uploads. It uses the Highcharts library for chart generation.
+
+1.2 Scope
+This application allows users to:
+
+Download CSV templates for supported chart types.
+Upload CSV files to generate charts.
+Save and download charts in PDF, PNG, SVG, and HTML formats.
+Purchase quotas for chart creation.
+View and download generated charts.
+1.3 Definitions, Acronyms, and Abbreviations
+CSV: Comma-Separated Values file format.
+Quota: A limit on the number of charts a user can create.
+Highcharts: JavaScript library used for chart rendering.
+1.4 References
+Highcharts Library: https://www.highcharts.com
+Google Authentication API: https://developers.google.com/identity
+CSV Format Specification: https://tools.ietf.org/html/rfc4180
+1.5 Overview
+This document outlines functional and non-functional requirements, use cases, and interface specifications for the MyCharts Application.
+
+2. System Overview
+2.1 Product Perspective
+MyCharts is a SaaS (Software as a Service) standalone web application. It will be offered online and produce revenue by selling credits for chart generation.
+
+2.2 Product Functions
+User authentication via Google accounts.
+Download CSV templates for chart types.
+Upload CSV files to generate charts.
+Save charts in PDF, PNG, SVG, and HTML formats.
+Display and manage user-generated charts.
+Charge for quotas needed to create charts.
+2.3 User Characteristics
+Primary users include educators, students, and professionals needing simple chart generation. No coding or technical skills are required.
+
+2.4 Operating Environment
+Frontend: Modern browsers (Chrome, Firefox, Safari).
+Backend: Application Server with Node.js or Python runtime and database server(s) as needed.
+Network: Internet connectivity required for service offering.
+2.5 Assumptions and Dependencies
+Google OAuth is available for user authentication.
+Highcharts library is accessible for chart rendering.
+Users follow the CSV structure.
+3. Functional Requirements
+3.1 Functional Requirements Specification
+Authenticate users via Google accounts.
+Allow download of CSV templates for 3 supported chart types (Basic line, Line with annotations, Basic column).
+Upload CSV file with the user data for chart generation.
+Validate uploaded CSV files against the template structure, data types, and mandatory data existence.
+Generate charts with data from the CSV file uploaded by the user, using Highcharts.
+Save charts to the server in PDF, PNG, SVG, and HTML formats.
+Display a dashboard with the history of user-generated charts, including chart previews.
+Download selected chart type.
+Charge quotas for chart creation.
+Allow users to delete or download charts.
+Sell quotas and receive payment by a payment gateway
+Maintain user profiles containing the following data: Name (from Google account), profile picture (from Google account), email (from Google account), remaining quota, account creation timestamp, last login timestamp.
+Display user's profile info, including remaining quotas.
+3.2 Use Cases
+3.2.1 Use Case Diagram
+@startuml
+left to right direction
+actor ""User"" as user
+rectangle MyCharts {
+  usecase ""Download Template"" as Download
+  usecase ""Upload CSV and Generate Chart"" as Upload
+  usecase ""View/Download Charts from History"" as History
+  usecase ""Purchase Quotas"" as Quota
+  usecase ""View Profile"" as Profile
+}
+user --> Download
+user --> Upload
+user --> History
+user --> Quota
+user --> Profile
+@enduml
+3.2.2 Use Case 1: Download CSV Template
+Actors: User
+
+Preconditions:
+a) User is logged in.
+
+Main Flow:
+
+User navigates to the ""Create Chart"" section and selects a chart type from a dropdown menu.
+System displays the 3 supported chart types.
+User clicks ""Download Template"" for the selected chart type.
+System provides a CSV file for each chart type, containing:
+Predefined column headers matching the chart type.
+Sample data rows, to be replaced by the user's actual data.
+Chart formatting parameters.
+CSV file is downloaded to the user's device.
+Post-conditions:
+a) CSV template is saved locally on the end-user's machine for data entry.
+
+Activity Diagram:
+
+  start
+  :User selects chart type from dropdown;
+  if (Chart type available?) then (yes)
+  :Generate CSV template (headers + examples + guidelines);
+  :Download CSV to device;
+  else (no)
+  :Display ""Chart type unavailable"";
+  endif
+  stop
+3.2.3 Use Case 2: Upload CSV and Generate Chart
+Actors: User
+
+Preconditions:
+a) User has a valid CSV file formatted per the template.
+b) User has remaining quota for chart creation.
+
+Main Flow:
+
+User navigates to the ""Generate Chart"" section and uploads a CSV file.
+System performs validation checks:
+Column headers match the selected chart type.
+Data types are correct (e.g., numeric values for data).
+No empty mandatory fields.
+System renders a preview of the chart using Highcharts.
+User confirms the preview.
+System saves the chart to the server in all supported formats (PDF, PNG, SVG, HTML).
+User's quota is decremented by 1.
+Alternate Flows:
+
+Invalid CSV: System highlights errors (e.g., ""Column 'Revenue' missing"") and blocks submission.
+Quota Exhausted: System displays ""Quota Limit Reached: Upgrade to create more charts.""
+Post-conditions:
+a) Chart is stored on the server.
+b) Chart appears in the user's dashboard.
+
+Activity Diagram:
+
+start
+:User uploads CSV file;
+partition Validation {
+if (Headers match chart type?) then (yes)
+    if (Data types valid?) then (yes)
+    if (Mandatory fields filled?) then (yes)
+        if (Quota available?) then (yes)
+        :Render chart preview;
+        else (no)
+        :Display ""Quota Exhausted"";
+        stop
+        endif
+    else (no)
+        :Highlight ""Mandatory fields missing"";
+        stop
+    endif
+    else (no)
+    :Highlight ""Invalid data types"";
+    stop
+    endif
+else (no)
+    :Highlight ""Column headers mismatch"";
+    stop
+endif
+}
+:User confirms preview;
+:Save chart (PDF/PNG/SVG/HTML);
+:Decrement quota by 1;
+stop
+3.2.4 Use Case 3: View/Download Chart from History
+Actors: User
+
+Preconditions:
+a) User is logged in.
+b) At least one chart has been previously generated by the logged in user.
+
+Main Flow:
+
+User navigates to the ""Chart History"" section in the dashboard.
+System displays a list of all previously generated charts with timestamps.
+User selects a chart from the list.
+System displays a preview and provides download options (PDF, PNG, SVG, HTML).
+User selects a format to download the chart.
+Alternate Flow:
+
+If no charts exist, the system displays a message: ""No charts found in history.""
+Post-conditions:
+a) The selected chart is downloaded in the chosen format.
+
+Activity Diagram:
+
+start
+:User navigates to Chart History;
+if (Charts exist?) then (yes)
+:Display list with charts;
+:User selects a chart;
+:Show preview and download options;
+:User selects format;
+:Download chart;
+else (no)
+:Display ""No charts found"";
+endif
+stop
+3.2.5 Use Case 4: Purchase Additional Quotas
+Actors: User
+
+Preconditions:
+a) User is logged in.
+b) Payment gateway integration is operational.
+
+Main Flow:
+
+User navigates to the ""Quota Management"" section in the dashboard.
+User selects the number of quotas to purchase and confirms the purchase.
+System redirects the user to a secure payment gateway (e.g., Stripe/PayPal).
+User completes the payment process.
+System validates the payment and increases the user's quota limit accordingly.
+System sends a confirmation email with a receipt.
+Alternate Flows:
+
+Payment Failure: If payment fails, the system retains the original quota and notifies the user.
+Partial Payment: System cancels the transaction and restores the initial quota state.
+Post-conditions:
+a) The user's quota limit is updated.
+b) A transaction record is stored in the system.
+
+Activity Diagram:
+
+start
+:User navigates to Quota Management;
+:Display quota packages;
+:User selects package;
+:Redirect to payment gateway;
+if (Payment successful?) then (yes)
+:Increase user quota;
+:Send confirmation email;
+:Store transaction record;
+else (no)
+:Display ""Payment Failed"";
+endif
+stop
+3.2.6 Use Case 5: View My Profile
+Actors: User
+
+Preconditions:
+a) User is logged in.
+
+Main Flow:
+
+User clicks the ""My Profile"" button in the dashboard navigation menu.
+System retrieves and displays the following profile details:
+Name and profile picture (from Google account).
+Email address associated with the Google account.
+Current chart creation quota (e.g., ""15/20 charts remaining"").
+Account creation date.
+Last login timestamp.
+User reviews the displayed information.
+Alternate Flows:
+
+Profile Data Unavailable: If the system cannot retrieve data (e.g., server error), it displays ""Profile temporarily unavailable.""
+Post-conditions:
+a) User views their profile details.
+
+Activity Diagram:
+
+start
+:User clicks ""My Profile"";
+if (Profile data retrievable?) then (yes)
+:Display name, email, quota, account date, last login;
+else (no)
+:Display ""Profile temporarily unavailable"";
+endif
+stop
+4. Non-Functional Requirements
+4.1 Performance
+Chart generation completes within 3 seconds.
+4.2 Usability
+Intuitive UI with guided workflows (e.g., tooltips, validation hints) to assist non-technical users.
+4.3 Security
+SSL encryption: Data transmitted ove the internet is encrypted using SSL.
+4.4 Availability
+The service should be available 90% of the time on a daily basis.
+The system should prioritize Availability over Consistency during network partitioning.
+While in network partitioning, although temporary data inconsistencies may occur, as many as possible services should remain fully operational.
+4.5 Scalability
+Support 1,000 concurrent users with linear performance scaling via cloud-based auto-scaling infrastructure.
+5. Data Requirements
+5.1 Data Models
+User Profile: Store the following attributes for every user:
+Name (from Google account)
+Profile picture (from Google account)
+Email (from Google account)
+Remaining quota
+Account creation timestamp
+Last login timestamp
+Chart Metadata: Chart ID, type, creation date, Highcharts json chart object.
+5.2 Data management
+Data will be stored in databases (e.g., PostgreSQL, MySQL, MongoDB, etc), as required by the architecture to be implemented.
+
+5.3 Data consistency
+After network partitioning, data should be synchronized to achieve a consistent state across the system's components.
+6. Interface Requirements
+6.1 User Interfaces
+Web app, offering a frontend containing the following elements:
+
+Landing Page
+Service description and features
+Sample chart gallery
+Pricing information
+Call-to-action buttons for login-registration
+Authentication Page
+Google OAuth login button
+Profile Dashboard
+User details from Google account
+Current quota status
+Account statistics (creation date, last login)
+Profile picture display
+Chart Management
+View of previously generated charts
+Preview thumbnails
+Download/delete actions
+Chart Generator
+Chart type selector
+CSV template downloader
+File upload zone with validation
+Real-time chart preview
+Format selection for export
+Quota Store
+Quota selection
+Pricing display
+Payment gateway integration
+6.2 External Interfaces
+Google OAuth for authentication.
+7. System Constraints
+7.1 Design Constraints
+Frontend: React Framework.
+Backend: Use of REST APIs, API gateways, Load balancer as needed.
+7.2 Environmental Constraints
+Requires modern browser support.
+8. Verification and Validation
+8.1 Verification Plan
+Unit tests for chart generation logic.
+Integration tests for Google OAuth.
+8.2 Validation Plan
+User testing for ease of CSV upload and chart customization.
+9. Appendices
+9.1 Glossary
+Quota: Credits remaining for chart generation per user.
+CSV: Data file format for chart input.
+
+DEMANDED ARCHITECTURE:
+
+The demanded Architecture is: 3-tier
+
+----------------------------------------------------------------------------
+
+FINAL INSTRUCTIONS:
+Generate a class diagram using c++ architecture as code that defines all 
+necessary classes and associations based on the described architecture, 
+requirements, and functionality. Ensure that:
+
+The diagram reflects the separation of concerns based on the requested 
+architecture. Each class is properly defined with attributes and methods.
+
+Use EXACTLY 3 namespaces to organize the classes, strictly aligned with 
+the 3-tier architecture:
+- namespace Data
+- namespace Business
+- namespace Presentation
+
+No additional namespaces are allowed. Every class must belong to exactly 
+one of these three namespaces.
+
+
+
+The c++ code produced follows all the guidelines for one proper c++ header 
+file (no method bodies, no implementation, forward declarations only for 
+cross-namespace dependencies). All the code should be included in one file. 
+Every class should be produced.
+
+STRICT NAMING RULES:
+- Every class name must be UNIQUE across ALL namespaces.
+- Do NOT use the same class name in different namespaces, 
+  even if they serve similar purposes.
+- Prefix class names with their namespace role if needed 
+  to ensure uniqueness:
+  e.g. ClientCoordinateConverter, ServerCoordinateConverter
+
+Return exactly ONE fenced code block:
+```cpp
+   // your code here
+```
+No other text outside the code block."
+P11,MYCHARTS,microservices,frnfr,105,"TASK DESCRIPTION:
+
+You are tasked with processing a software description and its requirements to generate a class diagram using c++ architecture as code. The class diagram should respect the requested software architecture, define all necessary classes, and accurately represent associations between them.
+
+----------------------------------------------------------------------------------
+
+DESCRIPTION AND FUNCTIONAL / NON FUNCTIONAL REQUIREMENTS:
+
+Functional Requirements:
+
+Authenticate users via Google accounts.
+Allow download of CSV templates for 3 supported chart types (Basic line, Line with annotations, Basic column).
+Upload CSV file with the user data for chart generation.
+Validate uploaded CSV files against the template structure, data types, and mandatory data existence.
+Generate charts with data from the CSV file uploaded by the user, using Highcharts.
+Save charts to the server in PDF, PNG, SVG, and HTML formats.
+Display a dashboard with the history of user-generated charts, including chart previews.
+Download selected chart type.
+Charge quotas for chart creation.
+Allow users to delete or download charts.
+Sell quotas and receive payment by a payment gateway
+Maintain user profiles containing the following data: Name (from Google account), profile picture (from Google account), email (from Google account), remaining quota, account creation timestamp, last login timestamp.
+Display user's profile info, including remaining quotas.
+
+
+
+
+Non-Functional Requirements:
+
+Performance
+
+Chart generation completes within 3 seconds.
+Usability
+Intuitive UI with guided workflows (e.g., tooltips, validation hints) to assist non-technical users.
+Security
+SSL encryption: Data transmitted ove the internet is encrypted using SSL.
+Availability
+The service should be available 90% of the time on a daily basis.
+The system should prioritize Availability over Consistency during network partitioning.
+While in network partitioning, although temporary data inconsistencies may occur, as many as possible services should remain fully operational. Scalability
+Support 1,000 concurrent users.
+
+------------------------------------------------------------------------------------
+
+DEMANDED ARCHITECTURE:
+
+The demanded Architecture is: Microservices
+
+----------------------------------------------------------------------------
+
+FINAL INSTRUCTIONS:
+Generate a class diagram using c++ architecture as code that defines all 
+necessary classes and associations based on the described architecture, 
+requirements, and functionality. Ensure that:
+
+The diagram reflects the separation of concerns based on the requested 
+architecture. Each class is properly defined with attributes and methods.
+
+Use as many namespaces as the number of microservices that the architecture has.
+
+No additional namespaces are allowed. Every class must belong to exactly 
+one of these namespaces.
+
+
+
+The c++ code produced follows all the guidelines for one proper c++ header 
+file (no method bodies, no implementation, forward declarations only for 
+cross-namespace dependencies). All the code should be included in one file. 
+Every class should be produced.
+
+STRICT NAMING RULES:
+- Every class name must be UNIQUE across ALL namespaces.
+- Do NOT use the same class name in different namespaces, 
+  even if they serve similar purposes.
+- Prefix class names with their namespace role if needed 
+  to ensure uniqueness:
+  e.g. ClientCoordinateConverter, ServerCoordinateConverter
+
+Return exactly ONE fenced code block:
+```cpp
+   // your code here
+```
+No other text outside the code block."
+P12,MYCHARTS,microservices,srs,105,"TASK DESCRIPTION:
+
+You are tasked with processing a software description and its requirements to generate a class diagram using c++ architecture as code. The class diagram should respect the requested software architecture, define all necessary classes, and accurately represent associations between them.
+
+----------------------------------------------------------------------------------
+
+SRS DOCUMENT:
+
+The requirements for the software we want you to design are in the SRS (Software Requirements Specification) here: 
+
+Software Requirements Specification (SRS)
+MyCharts Application
+1. Introduction
+1.1 Purpose
+The MyCharts Application is a web-based service designed to enable users with minimal technical expertise to generate, manage, and download charts in various formats. It simplifies chart creation by providing templates for source data, supporting data uploads. It uses the Highcharts library for chart generation.
+
+1.2 Scope
+This application allows users to:
+
+Download CSV templates for supported chart types.
+Upload CSV files to generate charts.
+Save and download charts in PDF, PNG, SVG, and HTML formats.
+Purchase quotas for chart creation.
+View and download generated charts.
+1.3 Definitions, Acronyms, and Abbreviations
+CSV: Comma-Separated Values file format.
+Quota: A limit on the number of charts a user can create.
+Highcharts: JavaScript library used for chart rendering.
+1.4 References
+Highcharts Library: https://www.highcharts.com
+Google Authentication API: https://developers.google.com/identity
+CSV Format Specification: https://tools.ietf.org/html/rfc4180
+1.5 Overview
+This document outlines functional and non-functional requirements, use cases, and interface specifications for the MyCharts Application.
+
+2. System Overview
+2.1 Product Perspective
+MyCharts is a SaaS (Software as a Service) standalone web application. It will be offered online and produce revenue by selling credits for chart generation.
+
+2.2 Product Functions
+User authentication via Google accounts.
+Download CSV templates for chart types.
+Upload CSV files to generate charts.
+Save charts in PDF, PNG, SVG, and HTML formats.
+Display and manage user-generated charts.
+Charge for quotas needed to create charts.
+2.3 User Characteristics
+Primary users include educators, students, and professionals needing simple chart generation. No coding or technical skills are required.
+
+2.4 Operating Environment
+Frontend: Modern browsers (Chrome, Firefox, Safari).
+Backend: Application Server with Node.js or Python runtime and database server(s) as needed.
+Network: Internet connectivity required for service offering.
+2.5 Assumptions and Dependencies
+Google OAuth is available for user authentication.
+Highcharts library is accessible for chart rendering.
+Users follow the CSV structure.
+3. Functional Requirements
+3.1 Functional Requirements Specification
+Authenticate users via Google accounts.
+Allow download of CSV templates for 3 supported chart types (Basic line, Line with annotations, Basic column).
+Upload CSV file with the user data for chart generation.
+Validate uploaded CSV files against the template structure, data types, and mandatory data existence.
+Generate charts with data from the CSV file uploaded by the user, using Highcharts.
+Save charts to the server in PDF, PNG, SVG, and HTML formats.
+Display a dashboard with the history of user-generated charts, including chart previews.
+Download selected chart type.
+Charge quotas for chart creation.
+Allow users to delete or download charts.
+Sell quotas and receive payment by a payment gateway
+Maintain user profiles containing the following data: Name (from Google account), profile picture (from Google account), email (from Google account), remaining quota, account creation timestamp, last login timestamp.
+Display user's profile info, including remaining quotas.
+3.2 Use Cases
+3.2.1 Use Case Diagram
+@startuml
+left to right direction
+actor ""User"" as user
+rectangle MyCharts {
+  usecase ""Download Template"" as Download
+  usecase ""Upload CSV and Generate Chart"" as Upload
+  usecase ""View/Download Charts from History"" as History
+  usecase ""Purchase Quotas"" as Quota
+  usecase ""View Profile"" as Profile
+}
+user --> Download
+user --> Upload
+user --> History
+user --> Quota
+user --> Profile
+@enduml
+3.2.2 Use Case 1: Download CSV Template
+Actors: User
+
+Preconditions:
+a) User is logged in.
+
+Main Flow:
+
+User navigates to the ""Create Chart"" section and selects a chart type from a dropdown menu.
+System displays the 3 supported chart types.
+User clicks ""Download Template"" for the selected chart type.
+System provides a CSV file for each chart type, containing:
+Predefined column headers matching the chart type.
+Sample data rows, to be replaced by the user's actual data.
+Chart formatting parameters.
+CSV file is downloaded to the user's device.
+Post-conditions:
+a) CSV template is saved locally on the end-user's machine for data entry.
+
+Activity Diagram:
+
+  start
+  :User selects chart type from dropdown;
+  if (Chart type available?) then (yes)
+  :Generate CSV template (headers + examples + guidelines);
+  :Download CSV to device;
+  else (no)
+  :Display ""Chart type unavailable"";
+  endif
+  stop
+3.2.3 Use Case 2: Upload CSV and Generate Chart
+Actors: User
+
+Preconditions:
+a) User has a valid CSV file formatted per the template.
+b) User has remaining quota for chart creation.
+
+Main Flow:
+
+User navigates to the ""Generate Chart"" section and uploads a CSV file.
+System performs validation checks:
+Column headers match the selected chart type.
+Data types are correct (e.g., numeric values for data).
+No empty mandatory fields.
+System renders a preview of the chart using Highcharts.
+User confirms the preview.
+System saves the chart to the server in all supported formats (PDF, PNG, SVG, HTML).
+User's quota is decremented by 1.
+Alternate Flows:
+
+Invalid CSV: System highlights errors (e.g., ""Column 'Revenue' missing"") and blocks submission.
+Quota Exhausted: System displays ""Quota Limit Reached: Upgrade to create more charts.""
+Post-conditions:
+a) Chart is stored on the server.
+b) Chart appears in the user's dashboard.
+
+Activity Diagram:
+
+start
+:User uploads CSV file;
+partition Validation {
+if (Headers match chart type?) then (yes)
+    if (Data types valid?) then (yes)
+    if (Mandatory fields filled?) then (yes)
+        if (Quota available?) then (yes)
+        :Render chart preview;
+        else (no)
+        :Display ""Quota Exhausted"";
+        stop
+        endif
+    else (no)
+        :Highlight ""Mandatory fields missing"";
+        stop
+    endif
+    else (no)
+    :Highlight ""Invalid data types"";
+    stop
+    endif
+else (no)
+    :Highlight ""Column headers mismatch"";
+    stop
+endif
+}
+:User confirms preview;
+:Save chart (PDF/PNG/SVG/HTML);
+:Decrement quota by 1;
+stop
+3.2.4 Use Case 3: View/Download Chart from History
+Actors: User
+
+Preconditions:
+a) User is logged in.
+b) At least one chart has been previously generated by the logged in user.
+
+Main Flow:
+
+User navigates to the ""Chart History"" section in the dashboard.
+System displays a list of all previously generated charts with timestamps.
+User selects a chart from the list.
+System displays a preview and provides download options (PDF, PNG, SVG, HTML).
+User selects a format to download the chart.
+Alternate Flow:
+
+If no charts exist, the system displays a message: ""No charts found in history.""
+Post-conditions:
+a) The selected chart is downloaded in the chosen format.
+
+Activity Diagram:
+
+start
+:User navigates to Chart History;
+if (Charts exist?) then (yes)
+:Display list with charts;
+:User selects a chart;
+:Show preview and download options;
+:User selects format;
+:Download chart;
+else (no)
+:Display ""No charts found"";
+endif
+stop
+3.2.5 Use Case 4: Purchase Additional Quotas
+Actors: User
+
+Preconditions:
+a) User is logged in.
+b) Payment gateway integration is operational.
+
+Main Flow:
+
+User navigates to the ""Quota Management"" section in the dashboard.
+User selects the number of quotas to purchase and confirms the purchase.
+System redirects the user to a secure payment gateway (e.g., Stripe/PayPal).
+User completes the payment process.
+System validates the payment and increases the user's quota limit accordingly.
+System sends a confirmation email with a receipt.
+Alternate Flows:
+
+Payment Failure: If payment fails, the system retains the original quota and notifies the user.
+Partial Payment: System cancels the transaction and restores the initial quota state.
+Post-conditions:
+a) The user's quota limit is updated.
+b) A transaction record is stored in the system.
+
+Activity Diagram:
+
+start
+:User navigates to Quota Management;
+:Display quota packages;
+:User selects package;
+:Redirect to payment gateway;
+if (Payment successful?) then (yes)
+:Increase user quota;
+:Send confirmation email;
+:Store transaction record;
+else (no)
+:Display ""Payment Failed"";
+endif
+stop
+3.2.6 Use Case 5: View My Profile
+Actors: User
+
+Preconditions:
+a) User is logged in.
+
+Main Flow:
+
+User clicks the ""My Profile"" button in the dashboard navigation menu.
+System retrieves and displays the following profile details:
+Name and profile picture (from Google account).
+Email address associated with the Google account.
+Current chart creation quota (e.g., ""15/20 charts remaining"").
+Account creation date.
+Last login timestamp.
+User reviews the displayed information.
+Alternate Flows:
+
+Profile Data Unavailable: If the system cannot retrieve data (e.g., server error), it displays ""Profile temporarily unavailable.""
+Post-conditions:
+a) User views their profile details.
+
+Activity Diagram:
+
+start
+:User clicks ""My Profile"";
+if (Profile data retrievable?) then (yes)
+:Display name, email, quota, account date, last login;
+else (no)
+:Display ""Profile temporarily unavailable"";
+endif
+stop
+4. Non-Functional Requirements
+4.1 Performance
+Chart generation completes within 3 seconds.
+4.2 Usability
+Intuitive UI with guided workflows (e.g., tooltips, validation hints) to assist non-technical users.
+4.3 Security
+SSL encryption: Data transmitted ove the internet is encrypted using SSL.
+4.4 Availability
+The service should be available 90% of the time on a daily basis.
+The system should prioritize Availability over Consistency during network partitioning.
+While in network partitioning, although temporary data inconsistencies may occur, as many as possible services should remain fully operational.
+4.5 Scalability
+Support 1,000 concurrent users with linear performance scaling via cloud-based auto-scaling infrastructure.
+5. Data Requirements
+5.1 Data Models
+User Profile: Store the following attributes for every user:
+Name (from Google account)
+Profile picture (from Google account)
+Email (from Google account)
+Remaining quota
+Account creation timestamp
+Last login timestamp
+Chart Metadata: Chart ID, type, creation date, Highcharts json chart object.
+5.2 Data management
+Data will be stored in databases (e.g., PostgreSQL, MySQL, MongoDB, etc), as required by the architecture to be implemented.
+
+5.3 Data consistency
+After network partitioning, data should be synchronized to achieve a consistent state across the system's components.
+6. Interface Requirements
+6.1 User Interfaces
+Web app, offering a frontend containing the following elements:
+
+Landing Page
+Service description and features
+Sample chart gallery
+Pricing information
+Call-to-action buttons for login-registration
+Authentication Page
+Google OAuth login button
+Profile Dashboard
+User details from Google account
+Current quota status
+Account statistics (creation date, last login)
+Profile picture display
+Chart Management
+View of previously generated charts
+Preview thumbnails
+Download/delete actions
+Chart Generator
+Chart type selector
+CSV template downloader
+File upload zone with validation
+Real-time chart preview
+Format selection for export
+Quota Store
+Quota selection
+Pricing display
+Payment gateway integration
+6.2 External Interfaces
+Google OAuth for authentication.
+7. System Constraints
+7.1 Design Constraints
+Frontend: React Framework.
+Backend: Use of REST APIs, API gateways, Load balancer as needed.
+7.2 Environmental Constraints
+Requires modern browser support.
+8. Verification and Validation
+8.1 Verification Plan
+Unit tests for chart generation logic.
+Integration tests for Google OAuth.
+8.2 Validation Plan
+User testing for ease of CSV upload and chart customization.
+9. Appendices
+9.1 Glossary
+Quota: Credits remaining for chart generation per user.
+CSV: Data file format for chart input.
+
+DEMANDED ARCHITECTURE:
+
+The demanded Architecture is: Microservices
+
+----------------------------------------------------------------------------
+
+FINAL INSTRUCTIONS:
+Generate a class diagram using c++ architecture as code that defines all 
+necessary classes and associations based on the described architecture, 
+requirements, and functionality. Ensure that:
+
+The diagram reflects the separation of concerns based on the requested 
+architecture. Each class is properly defined with attributes and methods.
+
+Use as many namespaces as the number of microservices that the architecture has.
+
+No additional namespaces are allowed. Every class must belong to exactly 
+one of these namespaces.
+
+
+
+The c++ code produced follows all the guidelines for one proper c++ header 
+file (no method bodies, no implementation, forward declarations only for 
+cross-namespace dependencies). All the code should be included in one file. 
+Every class should be produced.
+
+STRICT NAMING RULES:
+- Every class name must be UNIQUE across ALL namespaces.
+- Do NOT use the same class name in different namespaces, 
+  even if they serve similar purposes.
+- Prefix class names with their namespace role if needed 
+  to ensure uniqueness:
+  e.g. ClientCoordinateConverter, ServerCoordinateConverter
+
+Return exactly ONE fenced code block:
+```cpp
+   // your code here
+```
+No other text outside the code block."
